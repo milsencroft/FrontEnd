@@ -3,6 +3,7 @@ import { Loader } from "@/components/Loader";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { notesList, useShop, type ShopRow } from "@/lib/useShop";
+import { notePyramid, skuTheme } from "@/lib/skuTheme";
 import { AddToCart } from "@/components/AddToCart";
 import { rupees } from "@/lib/money";
 import { Flacon } from "@/components/Flacon";
@@ -40,14 +41,18 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
   return (
     <section className="wrap py-16">
       <nav aria-label="Breadcrumb" className="text-sm"><ol className="flex flex-wrap items-center gap-2"><li><Link href="/" className="underline underline-offset-4">Home</Link></li><li aria-hidden>/</li><li><Link href="/shop" className="underline underline-offset-4">Shop</Link></li><li aria-hidden>/</li><li aria-current="page">{v.product_name}</li></ol></nav>
-      <div className="mt-8 grid gap-12 md:grid-cols-2">
+      <div className={`sku-hero mt-8 grid gap-12 md:grid-cols-2 ${skuTheme(v.product_code)}`}>
         <div className="md:sticky md:top-24 md:self-start"><Gallery images={imagesOf(v.images)} fallback={<Flacon tone={v.region_name === "Japan" ? "bronze" : "sage"} label={v.product_name.split(" ")[0]} />} /></div>
         <div>
-          <p className="text-sm text-brass">{v.region_name} · {v.family}</p>
+          <p className="sku-label text-sm">{v.region_name} · {v.family}</p>
           <h1 className="mt-2 text-5xl sm:text-6xl">{v.product_name}</h1>
           <p className="mt-2 text-sm text-charcoal/70">{v.product_code}</p>
-          {v.story && <p className="mt-6">{v.story}</p>}
-          {notes.length > 0 && <p className="mt-4"><span className="text-charcoal/70">Notes: </span>{notes.join(", ")}</p>}
+          {v.story && <p className="mt-6 font-serif text-xl italic leading-snug">{v.story}</p>}
+          <span aria-hidden className="sku-rule mt-6" />
+          {notePyramid(notes)
+            ? <dl className="mt-6 grid gap-4">{notePyramid(notes)!.map((r) => (
+                <div key={r.label} className="grid gap-1 sm:grid-cols-[5rem_1fr] sm:gap-4"><dt className="sku-label text-sm">{r.label}</dt><dd>{r.items.join(" · ")}</dd></div>))}</dl>
+            : notes.length > 0 && <p className="mt-6"><span className="sku-label">Notes: </span>{notes.join(", ")}</p>}
           <fieldset className="mt-8"><legend className="label">Size</legend>
             <div className="flex flex-wrap gap-3">{variants.map((x) => (
               <label key={x.sku} className={`flex min-h-[48px] cursor-pointer items-center rounded-full border px-6 transition-colors ${x.sku === sku ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/30 hover:border-charcoal"} ${x.in_stock ? "" : "opacity-40"}`}>
