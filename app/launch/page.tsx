@@ -9,6 +9,7 @@ import { rupees } from "@/lib/money";
 import { checkoutLaunch } from "@/lib/api";
 import { CheckoutPanel } from "@/components/CheckoutPanel";
 import { Flacon } from "@/components/Flacon";
+import { skuTheme } from "@/lib/skuTheme";
 import { Photo } from "@/components/ProductImage";
 import { imagesOf } from "@/lib/media";
 import { PageHero } from "@/components/PageHero";
@@ -78,11 +79,11 @@ export default function LaunchPage() {
       {open && !full && !pick && (
         <div className="cq-grid mt-10 grid grid-cols-1 gap-6">
           {items.map((i) => (
-            <article key={i.sku} className="surface p-6">
+            <article key={i.sku} className={`surface sku-card p-6 ${skuTheme(i.sku.replace(/-\d+ML$/i, ""))}`}>
               {imagesOf(i.images)[0]
                 ? <div className="mb-4 aspect-[4/5] overflow-hidden rounded-2xl bg-stone/20"><Photo image={imagesOf(i.images)[0]} /></div>
                 : <Flacon tone={i.region_name === "Japan" ? "bronze" : "sage"} label={i.product_name.split(" ")[0]} className="mb-4" />}
-              <p className="text-sm text-brass">{i.region_name}</p>
+              <p className="sku-label text-sm">{i.region_name}</p>
               <h2 className="mt-1 text-3xl">{i.product_name}</h2>
               <p className="text-sm text-charcoal/70">{i.family} · {i.size_ml} ml</p>
               {i.story && <p className="mt-3 text-sm">{i.story}</p>}

@@ -340,3 +340,15 @@ a.admin-stat:hover, .admin-tile:hover { transform: translateY(-2px); box-shadow:
 .admin-thumb > *, .admin-thumb img, .admin-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .admin-main li, .admin-main .card { min-width: 0; }
 .admin-main .card.grid { grid-template-columns: minmax(0, 1fr); }
+
+/* Fragrance themes from the SKU Master Blueprint. --s-wash tints the panel, --s-line draws hairlines and labels, --s-spark is the small accent. Colours are RGB channels like the other tokens. */
+.sku-pulari  { --s-wash: 13 92 83;   --s-line: 120 193 199; --s-spark: 161 195 73; }  /* #0D5C53 · #78C1C7 · #A1C349  Monsoon emerald */
+.sku-jwalan  { --s-wash: 178 34 34;  --s-line: 255 215 0;   --s-spark: 255 69 0; }    /* #B22222 · #FFD700 · #FF4500  Crimson and flame */
+.sku-malathi { --s-wash: 27 38 59;   --s-line: 243 167 18;  --s-spark: 230 57 70; }   /* #1B263B · #F3A712 · #E63946  Twilight indigo and jasmine gold */
+.sku-reimei  { --s-wash: 153 184 152; --s-line: 242 201 76; --s-spark: 199 211 191; } /* #99B898 · #F2C94C · #C7D3BF  Matcha mint and yuzu */
+.sku-goken   { --s-wash: 47 62 70;   --s-line: 168 167 167; --s-spark: 139 90 43; }   /* #2F3E46 · #A8A7A7 · #8B5A2B  Charcoal slate and cypress */
+.sku-hanami  { --s-wash: 243 197 197; --s-line: 233 196 106; --s-spark: 168 218 220; } /* #F3C5C5 · #E9C46A · #A8DADC  Sakura pink */
+.sku-hero { position: relative; border-radius: 1.75rem; padding: clamp(1.25rem, 4vw, 3rem); background: radial-gradient(900px circle at 15% 0%, rgb(var(--s-wash, 36 56 45) / .42), transparent 62%), radial-gradient(700px circle at 100% 100%, rgb(var(--s-spark, 192 158 98) / .10), transparent 60%); box-shadow: 0 0 0 1px rgb(var(--s-line, 192 158 98) / .30) inset; }
+.sku-label { color: rgb(var(--s-line, 214 178 112)); }
+.sku-rule { display: block; height: 1px; width: 100%; background: linear-gradient(90deg, rgb(var(--s-line, 192 158 98) / .8), transparent); }
+.sku-card { background-image: radial-gradient(520px circle at 0% 0%, rgb(var(--s-wash, 36 56 45) / .35), transparent 70%); box-shadow: 0 1px 0 rgb(var(--s-line, 192 158 98) / .6) inset, 0 24px 48px -28px rgb(0 0 0 / .7); }
