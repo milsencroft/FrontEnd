@@ -106,7 +106,7 @@ export function Header() {
           <nav aria-label="Menu" className="mt-8 grid gap-1">
             {ALL.filter(([h]) => shown(h)).map(([h, l], i) => <Link key={h} href={h} onClick={() => setOpen(false)} style={{ animationDelay: `${120 + i * 50}ms` }} className="menu-link font-serif text-4xl leading-tight hover:text-brass sm:text-5xl">{l}</Link>)}
           </nav>
-          <div className="mt-auto pt-8 text-xs text-ivory/60">© Milsen &amp; Croft · Kerala, India</div>
+          <div className="mt-auto pt-8 text-xs text-ivory/60">© Milsen &amp; Croft · Keralam, India</div>
         </div>
       </div>
     </>

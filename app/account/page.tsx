@@ -17,7 +17,7 @@ import { FULFIL_LABEL, PAYMENT_LABEL } from "@/lib/orders";
 interface Order { id: string; order_number: string; order_type: string; total_paise: number; payment_status: string; fulfilment_status: string; courier: string | null; tracking_number: string | null; tracking_url: string | null; estimated_delivery: string | null; created_at: string }
 interface Me { full_name: string | null; phone: string | null; whatsapp_consent: boolean }
 
-const BLANK = { label: "Home", recipient: "", phone: "", line1: "", line2: "", city: "", state: "Kerala", pincode: "", is_default: false };
+const BLANK = { label: "Home", recipient: "", phone: "", line1: "", line2: "", city: "", state: "Keralam", pincode: "", is_default: false };
 
 function Addresses() {
   const { list, reload } = useAddresses();

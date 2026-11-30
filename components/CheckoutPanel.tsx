@@ -6,7 +6,7 @@ import { openCheckout } from "@/lib/razorpay";
 import { db } from "@/lib/api";
 import { useAddresses } from "@/lib/useSaved";
 
-const STATES: [string, string][] = [["32", "Kerala"], ["29", "Karnataka"], ["33", "Tamil Nadu"], ["27", "Maharashtra"], ["07", "Delhi"], ["36", "Telangana"], ["19", "West Bengal"], ["24", "Gujarat"], ["09", "Uttar Pradesh"], ["08", "Rajasthan"]];
+const STATES: [string, string][] = [["32", "Keralam"], ["29", "Karnataka"], ["33", "Tamil Nadu"], ["27", "Maharashtra"], ["07", "Delhi"], ["36", "Telangana"], ["19", "West Bengal"], ["24", "Gujarat"], ["09", "Uttar Pradesh"], ["08", "Rajasthan"]];
 
 type Phase = "form" | "paying" | "confirming" | "paid" | "failed";
 
@@ -23,7 +23,8 @@ export function CheckoutPanel({ start, onCancel, onPaid }: { start: (a: Address)
 
   const stateName = (code: string) => STATES.find(([c]) => c === code)?.[1] ?? "";
   const fill = (s: (typeof saved)[number]) => {
-    const found = STATES.find(([, n]) => n.toLowerCase() === s.state.toLowerCase())?.[0];
+    // Addresses saved before the rename say "Kerala"; both spellings mean state 32.
+    const saved = s.state.trim().toLowerCase(); const found = STATES.find(([c, n]) => n.toLowerCase() === saved || (c === "32" && saved === "kerala"))?.[0];
     // A state we cannot match is never guessed: the form opens, prefilled, so the customer picks it.
     const code = found ?? "32"; if (!found) setAdding(true);
     setSel(s.id); setA({ name: s.recipient, phone: s.phone.replace(/\D/g, "").slice(-10), line1: s.line1, line2: s.line2 ?? "", city: s.city, state_code: code, pincode: s.pincode });

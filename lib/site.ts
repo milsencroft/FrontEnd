@@ -6,7 +6,7 @@ export const PLACEHOLDER_SITE = "https://front-end-delta-two-74.vercel.app";
 export const SITE_NAME = "Milsen & Croft";
 export const TAGLINE = "A sense of place. A lasting impression.";
 export const DEFAULT_DESCRIPTION =
-  "Milsen & Croft is an independent fragrance house in Kerala, India. Each fragrance begins with a place and is made in a limited run.";
+  "Milsen & Croft is an independent fragrance house in Keralam, India. Each fragrance begins with a place and is made in a limited run.";
 export const CONTACT_EMAIL = "milsencroft@gmail.com";
 
 /** Turns the env value into a clean origin, or reports that no usable production domain has been configured. */

@@ -14,7 +14,7 @@ export function paiseToPrice(paise: number): string {
 export const organizationLd = (base = SITE_URL): Json => ({
   "@type": "Organization", "@id": `${base}/#organization`, name: SITE_NAME, url: base, slogan: TAGLINE, description: DEFAULT_DESCRIPTION,
   logo: absoluteUrl("/logo.png", base), image: absoluteUrl("/opengraph-image.png", base),
-  email: CONTACT_EMAIL, address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
+  email: CONTACT_EMAIL, address: { "@type": "PostalAddress", addressRegion: "Keralam", addressCountry: "IN" },
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, availableLanguage: ["en"] },
 });
 
