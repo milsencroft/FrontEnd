@@ -7,7 +7,7 @@ import { ShopClient } from "./ShopClient";
 export const revalidate = REVALIDATE_SECONDS;
 export const metadata = pageMetadata({
   title: "Shop Fragrances", path: "/shop",
-  description: "The Milsen & Croft collection: fragrances from an independent house in Kerala, India, each inspired by a real place and made in a limited run.",
+  description: "The Milsen & Croft collection: fragrances from an independent house in Keralam, India, each inspired by a real place and made in a limited run.",
 });
 
 export default async function Shop() {

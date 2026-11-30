@@ -102,7 +102,7 @@ export default function LaunchPage() {
       <div aria-hidden className="absolute inset-0 -z-[1] tone-kerala" /><div aria-hidden className="grain" />
       <div className="wrap relative py-24 text-center">
         <span aria-hidden className="mx-auto mb-8 block h-px w-16 bg-bronze" />
-        <p className="mx-auto max-w-3xl font-serif text-4xl sm:text-6xl">Kerala and Japan. Two places, two fragrances.</p>
+        <p className="mx-auto max-w-3xl font-serif text-4xl sm:text-6xl">Keralam and Japan. Two places, two fragrances.</p>
       </div>
     </section>
     </>

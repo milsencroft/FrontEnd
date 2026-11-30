@@ -4,8 +4,8 @@ Read CLAUDE.md first. Build the Next.js (App Router) + TypeScript + Tailwind fro
 
 Backend facts you can rely on (already built, do not change the database):
 - Supabase project https://gnnbgewcmheuhdlxhyue.supabase.co, Google sign-in only via Supabase Auth.
-- Launch KJ (Kerala x Japan): 100 combined slots, one slot per customer, pre-order Rs 999 per 50 ml bottle.
-  Regular shop price Rs 1499. Duo pack (1 Kerala + 1 Japan) Rs 1999, regular shop only.
+- Launch KJ (Keralam x Japan): 100 combined slots, one slot per customer, pre-order Rs 999 per 50 ml bottle.
+  Regular shop price Rs 1499. Duo pack (1 Keralam + 1 Japan) Rs 1999, regular shop only.
 - All prices come from the API in paise; format as Indian rupees. GST may be shown as inclusive or added at
   checkout depending on the backend's GST setting: render whatever breakdown the API returns.
 - Product images live in the public Supabase Storage bucket `product-media`.
