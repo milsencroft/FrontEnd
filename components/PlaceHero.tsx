@@ -11,8 +11,8 @@ import { Split } from "./Split";
 import { rupees } from "@/lib/money";
 
 const PLACES = [
-  { id: "kerala", tab: "Kerala", name: "Mazha", region: "Kerala", bg: "bg-kerala", tone: "stone" as Tone, line: "Mazha is the Malayalam word for rain." },
-  { id: "japan", tab: "Japan", name: "Seiran", region: "Japan", bg: "bg-japan", tone: "bronze" as Tone, line: "Seiran is the Japanese word for a fresh breeze in early summer." },
+  { id: "kerala", tab: "Kerala", name: "Pulari", region: "Kerala", bg: "bg-kerala", tone: "stone" as Tone, line: "Inspired by the first monsoon rain of Keralam." },
+  { id: "japan", tab: "Japan", name: "Reimei", region: "Japan", bg: "bg-japan", tone: "bronze" as Tone, line: "Inspired by the dawn mist over Kyoto tea gardens." },
 ] as const;
 
 export function PlaceHero() {

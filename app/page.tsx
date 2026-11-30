@@ -16,7 +16,7 @@ import { SocietyTrack } from "@/components/home/SocietyTrack";
 
 export const metadata: Metadata = pageMetadata({
   title: `${SITE_NAME} | ${TAGLINE}`, absoluteTitle: true, path: "/",
-  description: "An independent fragrance house in Kerala, India. Each fragrance begins with a place and is made in a limited run. Our first two: Mazha, from Kerala, and Seiran, from Japan.",
+  description: "An independent fragrance house in Kerala, India. Each fragrance begins with a place and is made in a limited run. Our first two: Pulari, from Kerala, and Reimei, from Japan.",
 });
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
       <JsonLd data={[organizationLd(), websiteLd()]} />
       <PlaceHero />
       <WordReveal text="Two places. Two fragrances. Made in small numbers." />
-      <Marquee items={["Kerala", "Japan", "Mazha", "Seiran", "Monsoon", "Early summer"]} />
+      <Marquee items={["Kerala", "Japan", "Pulari", "Reimei", "Monsoon", "Dawn mist"]} />
       <Journey />
       <Chapters />
       <LaunchBand />

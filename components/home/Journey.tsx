@@ -9,8 +9,8 @@ import { useLaunch } from "@/lib/useLaunch";
 import { smooth, useScrollProgress } from "@/lib/useScrollProgress";
 
 const PLACES = [
-  { name: "Mazha", place: "Kerala", line: "Mazha is the Malayalam word for rain.", tone: "stone" as const },
-  { name: "Seiran", place: "Japan", line: "Seiran is the Japanese word for a fresh breeze in early summer.", tone: "bronze" as const },
+  { name: "Pulari", place: "Kerala", line: "Inspired by the first monsoon rain of Keralam.", tone: "stone" as const },
+  { name: "Reimei", place: "Japan", line: "Inspired by the dawn mist over Kyoto tea gardens.", tone: "bronze" as const },
 ];
 
 /** The memorable moment: scrolling travels from Kerala to Japan while the page changes colour, scent and place. */
