@@ -9,7 +9,7 @@ import { rupees } from "@/lib/money";
 import { checkoutLaunch } from "@/lib/api";
 import { CheckoutPanel } from "@/components/CheckoutPanel";
 import { Flacon } from "@/components/Flacon";
-import { skuTheme } from "@/lib/skuTheme";
+import { skuTheme, themeOf } from "@/lib/skuTheme";
 import { Photo } from "@/components/ProductImage";
 import { imagesOf } from "@/lib/media";
 import { PageHero } from "@/components/PageHero";
@@ -96,7 +96,7 @@ export default function LaunchPage() {
           ))}
         </div>
       )}
-      {pick && holdUntil && <div className="mt-10"><CheckoutPanel start={(a) => checkoutLaunch(code, pick, a)} onCancel={() => { setPick(null); setHoldUntil(null); }} /></div>}
+      {pick && holdUntil && <div className="mt-10"><CheckoutPanel theme={themeOf({ sku: pick })} backLabel="Back" start={(a) => checkoutLaunch(code, pick, a)} onCancel={() => { setPick(null); setHoldUntil(null); }} /></div>}
     </section>
     <section className="dark-surface relative isolate flex min-h-[60vh] items-center overflow-hidden text-ivory">
       <div aria-hidden className="absolute inset-0 -z-[1] tone-kerala" /><div aria-hidden className="grain" />

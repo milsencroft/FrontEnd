@@ -1,9 +1,9 @@
 "use client";
-import { Loader } from "@/components/Loader";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { notesList, useShop, type ShopRow } from "@/lib/useShop";
-import { notePyramid, skuTheme } from "@/lib/skuTheme";
+import { notePyramid, skuTheme, themeOf } from "@/lib/skuTheme";
+import { ThemedLoader } from "@/components/ThemedLoader";
 import { AddToCart } from "@/components/AddToCart";
 import { rupees } from "@/lib/money";
 import { Flacon } from "@/components/Flacon";
@@ -32,7 +32,7 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
   const firstSku = () => (variants.find((v) => v.in_stock) ?? variants[0])?.sku ?? "";
   const [sku, setSku] = useState(firstSku);
   useEffect(() => { if (variants.length && !variants.find((v) => v.sku === sku)) setSku(firstSku()); }, [rows]); // eslint-disable-line
-  if (rows === null) return <Loader />;
+  if (rows === null) return <ThemedLoader code={code} />;
   const v = variants.find((x) => x.sku === sku) ?? variants[0];
   if (!v) return <section className="wrap py-20"><h1 className="text-4xl">Product not found</h1><p className="mt-4">This product is not in the shop right now. It may be part of a launch.</p><Link className="btn mt-8" href="/shop">Back to shop</Link></section>;
   const notes = notesList(v.notes);
@@ -72,7 +72,7 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
         </div>
       </div>
       {related.length > 0 && <div className="mt-24"><h2 className="text-3xl">More from the shop</h2>
-        <div className="mt-8 grid gap-8 sm:grid-cols-3">{related.map((r) => <Link key={r.product_code} href={`/shop/${r.product_code}`}><p className="font-serif text-2xl">{r.product_name}</p><p className="text-sm text-charcoal/70">{r.region_name} · from {rupees(r.price_paise)}</p></Link>)}</div></div>}
+        <div className="mt-8 grid gap-8 sm:grid-cols-3">{related.map((r) => <Link key={r.product_code} href={`/shop/${r.product_code}`} className={`sku-row block ${themeOf({ product_code: r.product_code, region: r.region_name })}`}><p className="font-serif text-2xl">{r.product_name}</p><p className="text-sm text-charcoal/70">{r.region_name} · from {rupees(r.price_paise)}</p></Link>)}</div></div>}
     </section>
   );
 }

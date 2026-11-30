@@ -10,12 +10,13 @@ function load(): Promise<void> {
   });
 }
 /** Opens Razorpay Checkout. Payment success is NEVER decided here: the verified webhook confirms the order. */
-export async function openCheckout(o: { keyId: string; razorpayOrderId: string; amountPaise: number; name: string; email?: string; phone?: string; onDismiss: () => void; onSubmitted: () => void }) {
+export async function openCheckout(o: { keyId: string; razorpayOrderId: string; amountPaise: number; name: string; email?: string; phone?: string; onDismiss: () => void; onSubmitted: () => void; onFailed?: () => void }) {
   await load();
   const rz = new window.Razorpay!({
     key: o.keyId, order_id: o.razorpayOrderId, amount: o.amountPaise, currency: "INR", name: "Milsen & Croft",
     prefill: { name: o.name, email: o.email, contact: o.phone },
     handler: () => o.onSubmitted(), modal: { ondismiss: o.onDismiss },
   });
+  rz.on("payment.failed", () => o.onFailed?.());
   rz.open();
 }

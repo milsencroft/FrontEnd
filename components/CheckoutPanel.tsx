@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { PaymentResult } from "./PaymentResult";
 import { useSession } from "@/lib/session";
 import { errorText, type Address, type CheckoutResult } from "@/lib/api";
 import { openCheckout } from "@/lib/razorpay";
@@ -8,10 +9,10 @@ import { useAddresses } from "@/lib/useSaved";
 
 const STATES: [string, string][] = [["32", "Keralam"], ["29", "Karnataka"], ["33", "Tamil Nadu"], ["27", "Maharashtra"], ["07", "Delhi"], ["36", "Telangana"], ["19", "West Bengal"], ["24", "Gujarat"], ["09", "Uttar Pradesh"], ["08", "Rajasthan"]];
 
-type Phase = "form" | "paying" | "confirming" | "paid" | "failed";
+type Phase = "form" | "paying" | "confirming" | "paid" | "failed" | "waiting";
 
 /** Collects the address, asks the backend to create the order, opens Razorpay, then waits for the webhook-confirmed status. */
-export function CheckoutPanel({ start, onCancel, onPaid }: { start: (a: Address) => Promise<CheckoutResult>; onCancel?: () => void; onPaid?: () => void }) {
+export function CheckoutPanel({ start, onCancel, onPaid, theme = "", backLabel }: { start: (a: Address) => Promise<CheckoutResult>; onCancel?: () => void; onPaid?: (orderNo: string | null) => void; theme?: string; backLabel?: string }) {
   const { session } = useSession();
   const [a, setA] = useState<Address>({ name: "", phone: "", line1: "", city: "", state_code: "32", pincode: "" });
   const { list: saved, reload } = useAddresses();
@@ -19,6 +20,7 @@ export function CheckoutPanel({ start, onCancel, onPaid }: { start: (a: Address)
   const [phase, setPhase] = useState<Phase>("form");
   const [msg, setMsg] = useState<string | null>(null);
   const [orderNo, setOrderNo] = useState<string | null>(null);
+  const failedRef = useRef(false);
   const set = (k: keyof Address) => (e: { target: { value: string } }) => setA({ ...a, [k]: e.target.value });
 
   const stateName = (code: string) => STATES.find(([c]) => c === code)?.[1] ?? "";
@@ -43,29 +45,38 @@ export function CheckoutPanel({ start, onCancel, onPaid }: { start: (a: Address)
     setPhase("confirming");
     for (let i = 0; i < 30; i++) {
       const { data: s } = await db.rpc("my_order_status", { p_order: orderId });
-      if (s === "captured") { onPaid?.(); return setPhase("paid"); }
-      if (s === "refund_pending" || s === "refunded") { setMsg("We could not complete this order and your payment is being refunded."); return setPhase("failed"); }
+      if (s === "captured") { setPhase("paid"); onPaid?.(orderNoRef.current); return; }
+      if (s === "refund_pending" || s === "refunded") { setMsg("We could not complete this order, so your payment is being refunded to you. Your cart is unchanged."); return setPhase("failed"); }
+      if (s === "failed" || s === "cancelled") { setMsg(null); return setPhase("failed"); }
       await new Promise((r) => setTimeout(r, 2000));
     }
-    setMsg("Your payment is being confirmed. Check your account in a moment; you will not be charged twice.");
-    setPhase("failed");
+    setMsg(null);
+    setPhase("waiting");
   }
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault(); setMsg(null); setPhase("paying");
+  const orderNoRef = useRef<string | null>(null);
+  async function go() {
+    setMsg(null); failedRef.current = false; setPhase("paying");
     try {
       const r = await start(a);
-      setOrderNo(r.order_number); void remember();
+      setOrderNo(r.order_number); orderNoRef.current = r.order_number; void remember();
       await openCheckout({
         keyId: r.razorpay_key_id, razorpayOrderId: r.razorpay_order_id, amountPaise: r.amount_paise, name: a.name, email: session?.user.email, phone: a.phone,
-        onSubmitted: () => void pollOrder(r.order_id), onDismiss: () => setPhase((p) => (p === "paying" ? "form" : p)),
+        onSubmitted: () => { failedRef.current = false; void pollOrder(r.order_id); },
+        // Razorpay lets the customer retry inside its own window, so a failed attempt only matters if they then close it.
+        onFailed: () => { failedRef.current = true; },
+        onDismiss: () => setPhase((p) => (p === "paying" ? (failedRef.current ? "failed" : "form") : p)),
       });
     } catch (err) { setMsg(errorText(err)); setPhase("form"); }
   }
+  function submit(e: React.FormEvent) { e.preventDefault(); void go(); }
 
-  if (phase === "paid") return <div className="card"><h2 className="text-2xl">Thank you</h2><p className="mt-2">Order {orderNo} is confirmed. You can follow it in your account.</p></div>;
-  if (phase === "confirming") return <div className="card" role="status"><p>Confirming your payment…</p></div>;
-  return (
+  // When the page passes onPaid it shows the success screen itself (the cart empties, which would remove this panel mid-animation).
+  if (phase === "paid") return onPaid ? null : <PaymentResult kind="success" theme={theme} orderNo={orderNo} />;
+  if (phase === "confirming") return <PaymentResult kind="waiting" theme={theme} message="Please keep this window open for a moment while the bank confirms your payment." />;
+  if (phase === "waiting") return <PaymentResult kind="waiting" theme={theme} />;
+  return (<>
+    {phase === "failed" && <PaymentResult kind="failed" theme={theme} message={msg} backLabel={backLabel} onRetry={() => void go()} onBack={onCancel ?? (() => setPhase("form"))} />}
     <form onSubmit={submit} className="card grid gap-4" aria-label="Delivery details">
       <h2 className="text-2xl">Delivery details</h2>
       {saved.length > 0 && !adding && (
@@ -96,5 +107,5 @@ export function CheckoutPanel({ start, onCancel, onPaid }: { start: (a: Address)
       </div>
       <p className="text-xs text-charcoal/70">The final amount is calculated securely by our server.</p>
     </form>
-  );
+  </>);
 }

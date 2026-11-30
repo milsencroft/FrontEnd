@@ -39,7 +39,7 @@ export function PlaceHero() {
   };
 
   return (
-    <section ref={box} onPointerMove={light} aria-label="Keralam and Japan" className={`dark-surface relative isolate overflow-hidden text-ivory transition-colors duration-700 ${p.bg}/55`}>
+    <section ref={box} onPointerMove={light} aria-label="Keralam and Japan" className={`${p.id === "japan" ? "region-japan" : "region-keralam"} dark-surface relative isolate overflow-hidden text-ivory transition-colors duration-700 ${p.bg}/55`}>
       <div aria-hidden className="absolute inset-0 -z-[1] bg-gradient-to-t from-black/80 via-black/50 to-black/55" />
       <div aria-hidden className="grain" />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(520px circle at var(--x, 70%) var(--y, 30%), rgb(var(--c-ivory) / 0.16), transparent 60%)" }} />
