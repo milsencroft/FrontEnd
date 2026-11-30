@@ -1,6 +1,7 @@
 "use client";
 import { Loader } from "@/components/Loader";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { useMemo, useState } from "react";
 import { useShop, type ShopBundle, type ShopRow } from "@/lib/useShop";
@@ -16,6 +17,7 @@ import { skuTheme } from "@/lib/skuTheme";
 const tone = (region: string) => (region === "Japan" ? "bronze" : "sage");
 
 export function ShopClient({ initialRows, initialBundles }: { initialRows?: ShopRow[]; initialBundles?: ShopBundle[] }) {
+  const router = useRouter();
   const { rows, bundles } = useShop({ rows: initialRows, bundles: initialBundles });
   const offers = useOffers();
   const [q, setQ] = useState(""); const [region, setRegion] = useState(""); const [family, setFamily] = useState("");
@@ -47,17 +49,16 @@ export function ShopClient({ initialRows, initialBundles }: { initialRows?: Shop
       {rows && products.length === 0 && bundles.length === 0 && <p className="mt-10 text-charcoal/70">{rows.length === 0 ? <>The first fragrances are in our launch. <Link className="underline underline-offset-4" href="/launch">See the launch</Link>.</> : "No products match these filters."}</p>}
       <div className="cq mt-12"><div className="cq-grid grid grid-cols-1 gap-8">
         {products.map((p) => (
-          <article key={p.product_code} data-tilt className={`surface sku-card relative cursor-pointer p-6 ${skuTheme(p.product_code)}`}>
+          <article key={p.product_code} data-tilt onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select,label")) router.push(`/shop/${p.product_code}`); }} className={`surface sku-card relative cursor-pointer p-6 ${skuTheme(p.product_code)}`}>
             <Link href={`/shop/${p.product_code}`} aria-label={p.product_name}>{imagesOf(p.images)[0] ? <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-stone/20"><Photo image={imagesOf(p.images)[0]} /></div> : <Flacon tone={tone(p.region_name)} label={p.product_name.split(" ")[0]} interactive={false} />}</Link>
             <p className="sku-label mt-4 text-sm">{p.region_name}</p>
-            <h2 className="mt-1 text-3xl"><Link href={`/shop/${p.product_code}`} className="after:absolute after:inset-0 after:z-[1] after:content-['']">{p.product_name}</Link></h2>
+            <h2 className="mt-1 text-3xl"><Link href={`/shop/${p.product_code}`}>{p.product_name}</Link></h2>
             <p className="text-sm text-charcoal/70">{p.family}</p>
             {p.story && <p className="mt-2 font-serif italic text-charcoal/85">{p.story}</p>}
             <p className="mt-3">From {offers[p.sku]?.sale_price_paise != null ? <>{rupees(offers[p.sku].sale_price_paise!)} <span className="text-sm text-charcoal/70 line-through">{rupees(p.price_paise)}</span></> : rupees(p.price_paise)}</p>
             <div className="mt-2"><OfferBadge offer={offers[p.sku]} /></div>
-            <div className="pointer-events-none relative z-10 mt-4 flex flex-wrap gap-3 [&>*]:pointer-events-auto">
+            <div className="mt-4 flex flex-wrap gap-3">
               <AddToCart id={p.sku} line={{ sku: p.sku }} max={p.max_qty} compact />
-              <Link className="btn-ghost self-end" href={`/shop/${p.product_code}`} aria-label={`Details: ${p.product_name}`}>Details</Link>
             </div>
           </article>
         ))}
