@@ -342,13 +342,56 @@ a.admin-stat:hover, .admin-tile:hover { transform: translateY(-2px); box-shadow:
 .admin-main .card.grid { grid-template-columns: minmax(0, 1fr); }
 
 /* Fragrance themes from the SKU Master Blueprint. --s-wash tints the panel, --s-line draws hairlines and labels, --s-spark is the small accent. Colours are RGB channels like the other tokens. */
-.sku-pulari  { --s-wash: 13 92 83;   --s-line: 120 193 199; --s-spark: 161 195 73; }  /* #0D5C53 · #78C1C7 · #A1C349  Monsoon emerald */
+.sku-pulari, .region-keralam { --s-wash: 13 92 83;   --s-line: 120 193 199; --s-spark: 161 195 73; }  /* #0D5C53 · #78C1C7 · #A1C349  Monsoon emerald */
 .sku-jwalan  { --s-wash: 178 34 34;  --s-line: 255 215 0;   --s-spark: 255 69 0; }    /* #B22222 · #FFD700 · #FF4500  Crimson and flame */
 .sku-malathi { --s-wash: 27 38 59;   --s-line: 243 167 18;  --s-spark: 230 57 70; }   /* #1B263B · #F3A712 · #E63946  Twilight indigo and jasmine gold */
-.sku-reimei  { --s-wash: 153 184 152; --s-line: 242 201 76; --s-spark: 199 211 191; } /* #99B898 · #F2C94C · #C7D3BF  Matcha mint and yuzu */
+.sku-reimei, .region-japan { --s-wash: 153 184 152; --s-line: 242 201 76; --s-spark: 199 211 191; } /* #99B898 · #F2C94C · #C7D3BF  Matcha mint and yuzu */
 .sku-goken   { --s-wash: 47 62 70;   --s-line: 168 167 167; --s-spark: 139 90 43; }   /* #2F3E46 · #A8A7A7 · #8B5A2B  Charcoal slate and cypress */
 .sku-hanami  { --s-wash: 243 197 197; --s-line: 233 196 106; --s-spark: 168 218 220; } /* #F3C5C5 · #E9C46A · #A8DADC  Sakura pink */
 .sku-hero { position: relative; border-radius: 1.75rem; padding: clamp(1.25rem, 4vw, 3rem); background: radial-gradient(900px circle at 15% 0%, rgb(var(--s-wash, 36 56 45) / .42), transparent 62%), radial-gradient(700px circle at 100% 100%, rgb(var(--s-spark, 192 158 98) / .10), transparent 60%); box-shadow: 0 0 0 1px rgb(var(--s-line, 192 158 98) / .30) inset; }
 .sku-label { color: rgb(var(--s-line, 214 178 112)); }
 .sku-rule { display: block; height: 1px; width: 100%; background: linear-gradient(90deg, rgb(var(--s-line, 192 158 98) / .8), transparent); }
 .sku-card { background-image: radial-gradient(520px circle at 0% 0%, rgb(var(--s-wash, 36 56 45) / .35), transparent 70%); box-shadow: 0 1px 0 rgb(var(--s-line, 192 158 98) / .6) inset, 0 24px 48px -28px rgb(0 0 0 / .7); }
+
+/* Cart rows and anything else that lists a fragrance: a quiet accent edge in the fragrance's own colour. */
+.sku-row { border-left: 2px solid rgb(var(--s-line, 192 158 98) / .75); padding-left: 1rem; background: linear-gradient(90deg, rgb(var(--s-wash, 36 56 45) / .22), transparent 65%); }
+
+/* Region-themed loading: the place's colour washes in, its name settles, a hairline sweeps. */
+.tl { position: relative; display: grid; place-items: center; align-content: center; gap: 1rem; min-height: 70vh; text-align: center; overflow: hidden; background: radial-gradient(700px circle at 50% 38%, rgb(var(--s-wash, 36 56 45) / .5), transparent 70%); animation: tl-in .5s ease both; }
+.tl-name { font-family: var(--font-serif); font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1; letter-spacing: .01em; animation: fade-up .9s cubic-bezier(.2,.7,.2,1) .1s both; }
+.tl-place { color: rgb(var(--s-line, 214 178 112)); letter-spacing: .34em; text-transform: uppercase; font-size: .75rem; animation: fade-up .9s ease .25s both; }
+.tl-line { display: block; height: 1px; width: min(220px, 50vw); background: linear-gradient(90deg, transparent, rgb(var(--s-line, 192 158 98)), transparent); background-size: 200% 100%; animation: sweep 1.6s linear infinite; }
+@keyframes tl-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Payment result: a full-screen moment. Success draws a ring and a tick and releases a few sparks; failure draws a ring that does not close, then settles. */
+.pr { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1.5rem; overflow-y: auto; color: rgb(238 232 220); background: radial-gradient(900px circle at 50% 30%, rgb(var(--s-wash, 36 56 45) / .55), transparent 70%), rgb(18 16 13 / .97); animation: tl-in .6s ease both; }
+.pr-card { position: relative; width: min(30rem, 100%); text-align: center; display: grid; gap: .9rem; justify-items: center; }
+.pr-ring { width: 8.5rem; height: 8.5rem; overflow: visible; filter: drop-shadow(0 0 22px rgb(var(--s-line, 192 158 98) / .45)); }
+.pr-ring circle { fill: none; stroke: rgb(var(--s-line, 192 158 98)); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 302; stroke-dashoffset: 302; transform: rotate(-90deg); transform-origin: center; animation: pr-draw 1.3s cubic-bezier(.65,0,.25,1) .2s forwards; }
+.pr-ring .pr-halo { stroke-width: .6; opacity: .5; stroke-dasharray: 340; stroke-dashoffset: 340; animation-delay: .5s; }
+.pr-ring path { fill: none; stroke: rgb(var(--s-line, 214 178 112)); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: pr-draw .7s ease 1.25s forwards; }
+.pr-fail .pr-ring { filter: drop-shadow(0 0 18px rgb(214 110 96 / .35)); animation: pr-shake .6s ease 1.5s both; }
+.pr-fail .pr-ring circle { stroke: rgb(214 110 96); stroke-dasharray: 302; stroke-dashoffset: 302; animation: pr-draw-open 1.2s cubic-bezier(.65,0,.25,1) .2s forwards; }
+.pr-fail .pr-ring path { stroke: rgb(214 110 96); stroke-dasharray: 40; stroke-dashoffset: 40; }
+.pr-wait .pr-ring circle { stroke-dashoffset: 0; animation: pr-spin 2.4s linear infinite; stroke-dasharray: 90 212; }
+.pr-title { font-family: var(--font-serif); font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; animation: fade-up .9s cubic-bezier(.2,.7,.2,1) 1.1s both; }
+.pr-sub { max-width: 26rem; color: rgb(238 232 220 / .82); animation: fade-up .9s ease 1.3s both; }
+.pr-no { letter-spacing: .3em; text-transform: uppercase; font-size: .75rem; color: rgb(var(--s-line, 214 178 112)); animation: fade-up .9s ease 1.2s both; }
+.pr-rule { display: block; height: 1px; width: 0; background: linear-gradient(90deg, transparent, rgb(var(--s-line, 192 158 98)), transparent); animation: pr-rule 1.2s ease 1.1s forwards; }
+.pr-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: .5rem; animation: fade-up .9s ease 1.6s both; }
+.pr-sparks { position: absolute; left: 50%; top: 4.2rem; width: 0; height: 0; pointer-events: none; }
+.pr-sparks i { position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 9999px; background: rgb(var(--s-line, 214 178 112)); opacity: 0; animation: pr-spark 2.6s ease-out var(--d, 1.2s) both; }
+.pr-sparks i:nth-child(3n) { background: rgb(var(--s-spark, 192 158 98)); width: 3px; height: 3px; }
+@keyframes pr-draw { to { stroke-dashoffset: 0; } }
+@keyframes pr-draw-open { to { stroke-dashoffset: 70; } }
+@keyframes pr-spin { to { transform: rotate(270deg); } }
+@keyframes pr-rule { to { width: min(260px, 60vw); } }
+@keyframes pr-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+@keyframes pr-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x, 0), var(--y, -120px)) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .tl, .tl-name, .tl-place, .pr, .pr-title, .pr-sub, .pr-no, .pr-actions { animation: none; opacity: 1; transform: none; }
+  .tl-line { animation: none; }
+  .pr-ring circle, .pr-ring path { animation: none; stroke-dashoffset: 0; }
+  .pr-fail .pr-ring circle { stroke-dashoffset: 70; } .pr-fail .pr-ring { animation: none; }
+  .pr-rule { animation: none; width: min(260px, 60vw); } .pr-sparks { display: none; }
+}
