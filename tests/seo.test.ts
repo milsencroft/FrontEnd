@@ -9,7 +9,7 @@ import { fetchPage, fetchRpc, groupByProduct } from "../lib/seo/data";
 import type { ShopRow } from "../lib/useShop";
 
 const BASE = "https://shop.example";
-const row = (o: Partial<ShopRow> = {}): ShopRow => ({ product_code: "MZ", product_name: "Mazha Fresh", family: "Green", region_code: "KL", region_name: "Kerala", story: "Rain on warm earth.", notes: [], images: [{ path: "p/a.jpg", alt: "A bottle on wet stone" }], sku: "MZ-50", size_ml: 50, price_paise: 249900, compare_at_paise: null, in_stock: true, max_qty: 5, ...o });
+const row = (o: Partial<ShopRow> = {}): ShopRow => ({ product_code: "MZ", product_name: "Mazha Fresh", family: "Green", region_code: "KL", region_name: "Keralam", story: "Rain on warm earth.", notes: [], images: [{ path: "p/a.jpg", alt: "A bottle on wet stone" }], sku: "MZ-50", size_ml: 50, price_paise: 249900, compare_at_paise: null, in_stock: true, max_qty: 5, ...o });
 
 describe("site url", () => {
   it("accepts a valid origin and strips any path", () => {

@@ -9,11 +9,11 @@ import { useLaunch } from "@/lib/useLaunch";
 import { smooth, useScrollProgress } from "@/lib/useScrollProgress";
 
 const PLACES = [
-  { name: "Pulari", place: "Kerala", line: "Inspired by the first monsoon rain of Keralam.", tone: "stone" as const },
+  { name: "Pulari", place: "Keralam", line: "Inspired by the first monsoon rain of Keralam.", tone: "stone" as const },
   { name: "Reimei", place: "Japan", line: "Inspired by the dawn mist over Kyoto tea gardens.", tone: "bronze" as const },
 ];
 
-/** The memorable moment: scrolling travels from Kerala to Japan while the page changes colour, scent and place. */
+/** The memorable moment: scrolling travels from Keralam to Japan while the page changes colour, scent and place. */
 export function Journey() {
   const outer = useRef<HTMLElement>(null);
   const bg2 = useRef<HTMLDivElement>(null), k = useRef<HTMLDivElement>(null), j = useRef<HTMLDivElement>(null);
@@ -35,7 +35,7 @@ export function Journey() {
 
   if (still) {
     return (
-      <section aria-label="Kerala and Japan" className="dark-surface text-ivory">
+      <section aria-label="Keralam and Japan" className="dark-surface text-ivory">
         {PLACES.map((x, i) => (
           <div key={x.name} className={`${i === 0 ? "bg-kerala/75" : "bg-japan/75"} py-20`}>
             <div className="wrap grid items-center gap-10 md:grid-cols-2">
@@ -49,7 +49,7 @@ export function Journey() {
   }
 
   return (
-    <section ref={outer} aria-label="Kerala and Japan" className="dark-surface relative h-[320svh] bg-kerala/75 text-ivory">
+    <section ref={outer} aria-label="Keralam and Japan" className="dark-surface relative h-[320svh] bg-kerala/75 text-ivory">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div ref={bg2} aria-hidden className="absolute inset-0 bg-japan/75" style={{ opacity: 0 }} />
         <div className="wrap relative grid h-full grid-rows-[1fr_auto] pt-28 pb-10">
@@ -73,7 +73,7 @@ export function Journey() {
             </div>
           </div>
           <div aria-hidden className="flex items-center gap-4 text-sm text-ivory/80">
-            <span>Kerala</span>
+            <span>Keralam</span>
             <div className="h-px flex-1 bg-ivory/25"><div ref={bar} className="h-px origin-left bg-ivory" style={{ transform: "scaleX(0)" }} /></div>
             <span>Japan</span>
           </div>

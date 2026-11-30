@@ -11,7 +11,7 @@ import { Split } from "./Split";
 import { rupees } from "@/lib/money";
 
 const PLACES = [
-  { id: "kerala", tab: "Kerala", name: "Pulari", region: "Kerala", bg: "bg-kerala", tone: "stone" as Tone, line: "Inspired by the first monsoon rain of Keralam." },
+  { id: "kerala", tab: "Keralam", name: "Pulari", region: "Keralam", bg: "bg-kerala", tone: "stone" as Tone, line: "Inspired by the first monsoon rain of Keralam." },
   { id: "japan", tab: "Japan", name: "Reimei", region: "Japan", bg: "bg-japan", tone: "bronze" as Tone, line: "Inspired by the dawn mist over Kyoto tea gardens." },
 ] as const;
 
@@ -39,7 +39,7 @@ export function PlaceHero() {
   };
 
   return (
-    <section ref={box} onPointerMove={light} aria-label="Kerala and Japan" className={`dark-surface relative isolate overflow-hidden text-ivory transition-colors duration-700 ${p.bg}/55`}>
+    <section ref={box} onPointerMove={light} aria-label="Keralam and Japan" className={`dark-surface relative isolate overflow-hidden text-ivory transition-colors duration-700 ${p.bg}/55`}>
       <div aria-hidden className="absolute inset-0 -z-[1] bg-gradient-to-t from-black/80 via-black/50 to-black/55" />
       <div aria-hidden className="grain" />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(520px circle at var(--x, 70%) var(--y, 30%), rgb(var(--c-ivory) / 0.16), transparent 60%)" }} />

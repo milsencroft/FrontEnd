@@ -16,7 +16,7 @@ import { SocietyTrack } from "@/components/home/SocietyTrack";
 
 export const metadata: Metadata = pageMetadata({
   title: `${SITE_NAME} | ${TAGLINE}`, absoluteTitle: true, path: "/",
-  description: "An independent fragrance house in Kerala, India. Each fragrance begins with a place and is made in a limited run. Our first two: Pulari, from Kerala, and Reimei, from Japan.",
+  description: "An independent fragrance house in Keralam, India. Each fragrance begins with a place and is made in a limited run. Our first two: Pulari, from Keralam, and Reimei, from Japan.",
 });
 
 export default function Home() {
@@ -25,13 +25,13 @@ export default function Home() {
       <JsonLd data={[organizationLd(), websiteLd()]} />
       <PlaceHero />
       <WordReveal text="Two places. Two fragrances. Made in small numbers." />
-      <Marquee items={["Kerala", "Japan", "Pulari", "Reimei", "Monsoon", "Dawn mist"]} />
+      <Marquee items={["Keralam", "Japan", "Pulari", "Reimei", "Monsoon", "Dawn mist"]} />
       <Journey />
       <Chapters />
       <LaunchBand />
       <SocietyTrack />
       <section className="dark-surface relative isolate overflow-hidden text-ivory"><div aria-hidden className="absolute inset-0 -z-[1] tone-kerala" /><div aria-hidden className="grain" /><div className="wrap py-24 text-center sm:py-32"><span aria-hidden className="mx-auto mb-8 block h-px w-16 bg-bronze" />
-        <Split className="mx-auto max-w-3xl text-4xl sm:text-6xl" text="Milsen & Croft is a fragrance house in Kerala." />
+        <Split className="mx-auto max-w-3xl text-4xl sm:text-6xl" text="Milsen & Croft is a fragrance house in Keralam." />
         <p className="mx-auto mt-6 text-lg text-ivory/80">Each release begins with a place and is made in a limited run.</p>
         <ShopLink className="btn-light mt-10" fallback={<Link href="/society" className="btn-light mt-10">Join the Society</Link>}>Shop the collection</ShopLink>
       </div></section>
