@@ -1,5 +1,6 @@
 import { env } from "./env";
 import { supabase } from "./supabase";
+import { track } from "./readiness";
 
 export interface Address { name: string; phone: string; line1: string; line2?: string; city: string; state_code: string; pincode: string }
 export interface CheckoutResult { order_id: string; order_number: string; amount_paise: number; currency: "INR"; razorpay_order_id: string; razorpay_key_id: string }
@@ -17,7 +18,10 @@ export function guestToken(): string {
 export const forgetGuestToken = () => { try { localStorage.removeItem(GUEST_KEY); } catch {} };
 
 /** Every call to the backend goes through here. The browser never talks to the database directly. */
-export async function request<T>(method: string, path: string, body?: unknown, opts: { guest?: boolean } = {}): Promise<T> {
+export function request<T>(method: string, path: string, body?: unknown, opts: { guest?: boolean } = {}): Promise<T> {
+  return track(requestInner<T>(method, path, body, opts));
+}
+async function requestInner<T>(method: string, path: string, body?: unknown, opts: { guest?: boolean } = {}): Promise<T> {
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   const headers: Record<string, string> = { "content-type": "application/json" };
