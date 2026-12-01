@@ -1,5 +1,7 @@
 "use client";
 import { Empty } from "@/components/admin/Empty";
+import { Select } from "@/components/ui/Select";
+import { DateInput } from "@/components/ui/DateInput";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignedInOnly } from "@/components/Gate";
@@ -79,7 +81,7 @@ function Offers() {
             {!f.id && <div><p className="label">Start from</p><div className="flex flex-wrap gap-2">{PRESETS.map((p) => <button key={p.label} type="button" className="btn-ghost" onClick={() => setF({ ...f, ...p.set } as Form)}>{p.label}</button>)}</div></div>}
             <div><label className="label" htmlFor="ot">Offer name (customers see this in the cart)</label><input id="ot" className="field" required minLength={3} maxLength={80} value={f.title} onChange={set("title")} /></div>
             <fieldset className="grid gap-3 sm:grid-cols-3"><legend className="label">What the customer gets</legend>
-              <div><label className="label" htmlFor="oy">Type</label><select id="oy" className="field" value={f.type} onChange={set("type")}><option value="buy_get">Buy some, get some free</option><option value="percent">Percent off</option><option value="flat">Rupees off each bottle</option></select></div>
+              <div><label className="label" htmlFor="oy">Type</label><Select id="oy" className="field" value={f.type} onChange={set("type")}><option value="buy_get">Buy some, get some free</option><option value="percent">Percent off</option><option value="flat">Rupees off each bottle</option></Select></div>
               {f.type === "buy_get" ? <><div><label className="label" htmlFor="ob">Buy</label><input id="ob" type="number" min={1} max={4} className="field" value={f.buy} onChange={set("buy")} /></div><div><label className="label" htmlFor="og">Get free</label><input id="og" type="number" min={1} max={4} className="field" value={f.get} onChange={set("get")} /></div></>
                 : <div><label className="label" htmlFor="ov">{f.type === "percent" ? "Percent off" : "Rupees off"}</label><input id="ov" type="number" min={1} max={f.type === "percent" ? 100 : undefined} required className="field" value={f.value} onChange={set("value")} /></div>}
             </fieldset>
@@ -92,7 +94,7 @@ function Offers() {
               <div className="flex flex-wrap gap-x-6">{Object.entries(AUDIENCE).map(([v, l]) => <label key={v} className="flex min-h-[44px] items-center gap-2 text-sm"><input type="radio" name="au" className="h-5 w-5" checked={f.audience === v} onChange={() => setF({ ...f, audience: v })} />{l}</label>)}</div>
               {f.audience === "society_members" && <div className="flex flex-wrap gap-x-6"><p className="w-full text-xs text-charcoal/70">Leave all tiers unticked for every member.</p>{choices.tiers.map((t: number) => <label key={t} className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5" checked={f.tiers.includes(t)} onChange={() => setF({ ...f, tiers: toggle(f.tiers, t) })} />Tier {t}</label>)}</div>}
             </fieldset>
-            <div className="grid gap-3 sm:grid-cols-2"><div><label className="label" htmlFor="of">Starts (optional)</label><input id="of" type="datetime-local" className="field" value={f.from} onChange={set("from")} /></div><div><label className="label" htmlFor="oe">Ends (optional)</label><input id="oe" type="datetime-local" className="field" value={f.to} onChange={set("to")} /></div></div>
+            <div className="grid gap-3 sm:grid-cols-2"><div><label className="label" htmlFor="of">Starts (optional)</label><DateInput id="of" type="datetime-local" className="field" value={f.from} onChange={set("from")} /></div><div><label className="label" htmlFor="oe">Ends (optional)</label><DateInput id="oe" type="datetime-local" className="field" value={f.to} onChange={set("to")} /></div></div>
             <label className="flex min-h-[44px] items-center gap-3 text-sm"><input type="checkbox" className="h-5 w-5" checked={f.stack} onChange={set("stack")} />Customers can also use a discount code with this offer</label>
             <div><label className="label" htmlFor="orr">Reason (recorded in the audit log)</label><input id="orr" className="field" required value={reason} onChange={(e) => setReason(e.target.value)} /></div>
             {msg && <p role="alert" className="text-sm text-danger">{msg}</p>}

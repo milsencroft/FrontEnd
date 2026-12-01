@@ -397,3 +397,15 @@ a.admin-stat:hover, .admin-tile:hover { transform: translateY(-2px); box-shadow:
   .pr-fail .pr-ring circle { stroke-dashoffset: 70; } .pr-fail .pr-ring { animation: none; }
   .pr-rule { animation: none; width: min(260px, 60vw); } .pr-sparks { display: none; }
 }
+
+/* Our own controls: drop-downs, date picker, confirm box, notices. The browser's versions are never shown. */
+.cs-trigger { cursor: pointer; min-height: 44px; }
+.cs-list { position: fixed; z-index: 85; max-height: 16rem; overflow-y: auto; margin: 0; padding: .35rem; list-style: none; border: 1px solid rgb(var(--c-stone) / .7); border-radius: 14px; background: rgb(var(--c-ivory)); color: rgb(var(--c-charcoal)); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .6); animation: tl-in .15s ease both; }
+.cs-opt { min-height: 44px; display: flex; align-items: center; padding: 0 .85rem; border-radius: 10px; cursor: pointer; font-size: .95rem; }
+.cs-opt[data-active="true"] { background: rgb(var(--c-stone) / .25); }
+.cs-opt[aria-selected="true"] { color: rgb(var(--c-bronze)); }
+.cs-cal { position: fixed; z-index: 85; width: 296px; padding: 1rem; border: 1px solid rgb(var(--c-stone) / .7); border-radius: 16px; background: rgb(var(--c-ivory)); color: rgb(var(--c-charcoal)); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .6); animation: tl-in .15s ease both; }
+.cs-scrim { position: fixed; inset: 0; z-index: 88; display: grid; place-items: center; background: rgb(0 0 0 / .55); animation: tl-in .15s ease both; }
+.cs-toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 88; transform: translateX(-50%); max-width: calc(100vw - 2rem); padding: .8rem 1.25rem; border-radius: 999px; background: rgb(var(--c-charcoal)); color: rgb(var(--c-ivory)); font-size: .9rem; box-shadow: 0 12px 30px -12px rgb(0 0 0 / .6); animation: fade-up .3s ease both; }
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

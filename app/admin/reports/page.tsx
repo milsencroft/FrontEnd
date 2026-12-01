@@ -1,5 +1,6 @@
 "use client";
 import { Empty } from "@/components/admin/Empty";
+import { DateInput } from "@/components/ui/DateInput";
 import { Loader } from "@/components/Loader";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -48,8 +49,8 @@ function Reports() {
     <section className="wrap py-12 grid gap-10">
       <div className="flex flex-wrap items-baseline justify-between gap-4"><h1 className="text-5xl">Reports</h1><Link href="/admin" className="text-sm underline underline-offset-4">Admin home</Link></div>
       <div className="flex flex-wrap items-end gap-4">
-        <div><label className="label" htmlFor="f">From</label><input id="f" type="date" className="field" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></div>
-        <div><label className="label" htmlFor="t">To</label><input id="t" type="date" className="field" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></div>
+        <div><label className="label" htmlFor="f">From</label><DateInput id="f" type="date" className="field" value={range.from} onChange={(e) => setRange({ ...range, from: e.target.value })} /></div>
+        <div><label className="label" htmlFor="t">To</label><DateInput id="t" type="date" className="field" value={range.to} onChange={(e) => setRange({ ...range, to: e.target.value })} /></div>
         {([["7", "Last 7 days"], ["30", "Last 30 days"], ["month", "This month"], ["year", "This year"]] as [Preset, string][]).map(([p, l]) => <button key={p} className="btn-ghost" onClick={() => setRange(presetRange(p))}>{l}</button>)}
       </div>
       {err && <p role="alert" className="text-danger">{err}</p>}

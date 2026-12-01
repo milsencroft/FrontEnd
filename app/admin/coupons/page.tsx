@@ -1,5 +1,7 @@
 "use client";
 import { Empty } from "@/components/admin/Empty";
+import { Select } from "@/components/ui/Select";
+import { DateInput } from "@/components/ui/DateInput";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignedInOnly } from "@/components/Gate";
@@ -60,15 +62,15 @@ function Coupons() {
         <div className="grid gap-3 sm:grid-cols-3">
           <div><label className="label" htmlFor="cc">Custom code</label><input id="cc" className="field" value={f.code} onChange={set("code")} /></div>
           <div><label className="label" htmlFor="cn">How many random codes</label><input id="cn" type="number" min={1} max={500} className="field" value={f.count} onChange={set("count")} /></div>
-          <div><label className="label" htmlFor="ct">Discount type</label><select id="ct" className="field" value={f.type} onChange={set("type")}><option value="percent">Percent</option><option value="flat">Flat amount (₹)</option></select></div>
+          <div><label className="label" htmlFor="ct">Discount type</label><Select id="ct" className="field" value={f.type} onChange={set("type")}><option value="percent">Percent</option><option value="flat">Flat amount (₹)</option></Select></div>
           <div><label className="label" htmlFor="cv">{f.type === "percent" ? "Percent off" : "Rupees off"}</label><input id="cv" type="number" min={1} required className="field" value={f.value} onChange={set("value")} /></div>
         </div>
         <details className="admin-filters"><summary className="btn-ghost cursor-pointer">More options</summary><div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div><label className="label" htmlFor="cx">Prefix for random codes</label><input id="cx" className="field" value={f.prefix} onChange={set("prefix")} /></div>
           <div><label className="label" htmlFor="cm">Minimum order (₹)</label><input id="cm" type="number" min={0} className="field" value={f.min} onChange={set("min")} /></div>
           <div><label className="label" htmlFor="cu">Total uses (blank = unlimited, random = 1)</label><input id="cu" type="number" min={1} className="field" value={f.max} onChange={set("max")} /></div>
-          <div><label className="label" htmlFor="cf">Starts</label><input id="cf" type="datetime-local" className="field" value={f.from} onChange={set("from")} /></div>
-          <div><label className="label" htmlFor="ce">Expires</label><input id="ce" type="datetime-local" className="field" value={f.to} onChange={set("to")} /></div>
+          <div><label className="label" htmlFor="cf">Starts</label><DateInput id="cf" type="datetime-local" className="field" value={f.from} onChange={set("from")} /></div>
+          <div><label className="label" htmlFor="ce">Expires</label><DateInput id="ce" type="datetime-local" className="field" value={f.to} onChange={set("to")} /></div>
         <label className="flex min-h-[44px] items-center gap-3 text-sm sm:col-span-2"><input type="checkbox" className="h-5 w-5" checked={f.launch} onChange={set("launch")} />Allow on launch pre-orders</label>
         </div></details>
         <div><label className="label" htmlFor="cwhy">Reason (required, recorded in the audit log)</label><input id="cwhy" className="field" value={reason} onChange={(e) => setReason(e.target.value)} /></div>

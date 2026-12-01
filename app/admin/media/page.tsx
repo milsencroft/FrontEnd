@@ -1,5 +1,7 @@
 "use client";
 import { Fold } from "@/components/admin/Fold";
+import { Select } from "@/components/ui/Select";
+import { confirmAction } from "@/components/ui/Confirm";
 import { Empty } from "@/components/admin/Empty";
 import { Loader } from "@/components/Loader";
 import Link from "next/link";
@@ -50,7 +52,7 @@ function Media() {
     if (!error) { setAdding(false); setFile(null); setPoster(null); setAlt(""); (document.getElementById("file") as HTMLInputElement | null)?.setAttribute("value", ""); void load(); }
   }
   async function remove(m: any) {
-    if (!confirm("Delete this image permanently?")) return;
+    if (!(await confirmAction("Delete this image permanently?", "Delete"))) return;
     const { error } = await db.rpc("admin_delete_media", { p_id: m.id, p_reason: reason }); // the backend also removes the stored files
     if (error) return setMsg(mediaError(error.message));
     setMsg("Image deleted."); void load();
@@ -96,8 +98,8 @@ function Media() {
       <Fold title="Where media appears" hint="Choose the photo or film for each place on the site.">
         <ul className="grid max-w-2xl gap-3">{(d.slots as any[]).map((sl) => (
           <li key={sl.slot} className="card grid gap-2"><label className="label" htmlFor={`sl-${sl.slot}`}>{sl.label}</label>
-            <select id={`sl-${sl.slot}`} className="field" value={sl.media_id ?? ""} disabled={!ok} onChange={async (e) => { const { error } = await db.rpc("admin_set_media_slot", { p_slot: sl.slot, p_media: e.target.value || null, p_reason: reason }); setMsg(error ? mediaError(error.message) : "Placement saved."); void load(); }}>
-              <option value="">Nothing (hidden)</option>{(d.media as any[]).map((m) => <option key={m.id} value={m.id}>{m.kind === "image" ? "Image" : m.kind === "video" ? "Video" : "Link"}: {m.alt}</option>)}</select></li>))}</ul>
+            <Select id={`sl-${sl.slot}`} className="field" value={sl.media_id ?? ""} disabled={!ok} onChange={async (e) => { const { error } = await db.rpc("admin_set_media_slot", { p_slot: sl.slot, p_media: e.target.value || null, p_reason: reason }); setMsg(error ? mediaError(error.message) : "Placement saved."); void load(); }}>
+              <option value="">Nothing (hidden)</option>{(d.media as any[]).map((m) => <option key={m.id} value={m.id}>{m.kind === "image" ? "Image" : m.kind === "video" ? "Video" : "Link"}: {m.alt}</option>)}</Select></li>))}</ul>
         {!ok && <p className="mt-2 text-sm text-charcoal/70">Enter a reason above to change placements.</p>}
       </Fold>
 

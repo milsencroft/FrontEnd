@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Select } from "@/components/ui/Select";
 import { PaymentResult } from "./PaymentResult";
 import { useSession } from "@/lib/session";
 import { errorText, type Address, type CheckoutResult } from "@/lib/api";
@@ -96,7 +97,7 @@ export function CheckoutPanel({ start, onCancel, onPaid, theme = "", backLabel }
       <div><label className="label" htmlFor="l2">Address line 2 (optional)</label><input id="l2" className="field" value={a.line2 ?? ""} onChange={set("line2")} autoComplete="address-line2" /></div>
       <div className="grid gap-4 sm:grid-cols-3">
         <div><label className="label" htmlFor="c">City</label><input id="c" className="field" required value={a.city} onChange={set("city")} autoComplete="address-level2" /></div>
-        <div><label className="label" htmlFor="s">State</label><select id="s" className="field" value={a.state_code} onChange={set("state_code")}>{STATES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</select></div>
+        <div><label className="label" htmlFor="s">State</label><Select id="s" className="field" value={a.state_code} onChange={set("state_code")}>{STATES.map(([c, n]) => <option key={c} value={c}>{n}</option>)}</Select></div>
         <div><label className="label" htmlFor="z">PIN code</label><input id="z" className="field" required inputMode="numeric" pattern="[1-9][0-9]{5}" value={a.pincode} onChange={set("pincode")} autoComplete="postal-code" /></div>
       </div>
       </>}

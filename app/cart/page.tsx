@@ -1,5 +1,6 @@
 "use client";
 import { ShopLink } from "@/components/ShopLink";
+import { Stepper } from "@/components/ui/Stepper";
 import { PageHero } from "@/components/PageHero";
 import Link from "next/link";
 import { useState } from "react";
@@ -34,8 +35,7 @@ export default function Cart() {
           <li key={key} className={`sku-row flex flex-wrap items-center justify-between gap-4 py-5 ${themeOf({ sku: l.sku })}`}>
             <div><p className="font-serif text-2xl">{l.sku ? <Link className="hover:underline underline-offset-4" href={`/shop/${productCodeOf(l.sku)}`}>{l.name ?? "Item"}</Link> : (l.name ?? "Item no longer available")}</p>{l.unit_paise != null && <p className="text-sm text-charcoal/70">{rupees(l.unit_paise)} each{l.ok ? "" : " · out of stock"}</p>}</div>
             <div className="flex items-center gap-3">
-              <label className="sr-only" htmlFor={`q${key}`}>Quantity</label>
-              <select id={`q${key}`} className="field w-20" value={l.qty} onChange={(e) => void setQty(ref(l), Number(e.target.value))}>{Array.from({ length: Math.max(l.qty, Math.min(5, l.max_qty)) }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}</select>
+              <Stepper value={l.qty} max={Math.max(l.qty, Math.min(5, l.max_qty))} onChange={(n) => void setQty(ref(l), n)} />
               <button className="min-h-[44px] px-2 text-sm underline underline-offset-4" onClick={() => void remove(ref(l))}>Remove</button>
             </div>
           </li>); })}

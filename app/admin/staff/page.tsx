@@ -1,5 +1,6 @@
 "use client";
 import { Fold } from "@/components/admin/Fold";
+import { Select } from "@/components/ui/Select";
 import { useCallback, useEffect, useState } from "react";
 import { SignedInOnly } from "@/components/Gate";
 import { Loader } from "@/components/Loader";
@@ -22,7 +23,7 @@ function Staff() {
       <Fold title="Grant access" hint="Give a teammate access to the admin."><div className="grid max-w-xl gap-3">
         <p className="text-sm text-charcoal/70">The person must have signed in with Google once. A Google account alone never gives admin access.</p>
         <input aria-label="Email" className="field" type="email" placeholder="email@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <select aria-label="Role" className="field" value={role} onChange={(e) => setRole(e.target.value)}>{ROLES.map((r) => <option key={r} value={r}>{label(ROLE_LABEL, r)}</option>)}</select>
+        <Select aria-label="Role" className="field" value={role} onChange={(e) => setRole(e.target.value)}>{ROLES.map((r) => <option key={r} value={r}>{label(ROLE_LABEL, r)}</option>)}</Select>
         <button className="btn" disabled={!email || !reason} onClick={async () => { const { error } = await db.rpc("admin_grant_staff", { p_email: email.trim(), p_role: role, p_reason: reason }); const m = msg(error); setNote(m); setResult(m); if (!error) { setEmail(""); setReason(""); } void load(); }}>Grant</button>
         {(!email || !reason) && <p className="text-sm text-charcoal/70">Fill in the email and the reason above to turn on the Grant button.</p>}
         {result && <p role="status" className="text-sm">{result}</p>}

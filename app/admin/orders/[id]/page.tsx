@@ -1,5 +1,6 @@
 "use client";
 import { Fold } from "@/components/admin/Fold";
+import { DateInput } from "@/components/ui/DateInput";
 import { Loader } from "@/components/Loader";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -89,7 +90,7 @@ function Detail() {
             <div><label className="label" htmlFor="tn">Tracking number</label><input id="tn" className="field" placeholder={o.tracking_number ?? ""} value={t.tracking} onChange={(e) => setT({ ...t, tracking: e.target.value })} /></div>
             <div><label className="label" htmlFor="tu">Tracking URL</label><input id="tu" className="field" placeholder={autoUrl ?? o.tracking_url ?? "Filled in from the courier, if saved"} value={t.url} onChange={(e) => setT({ ...t, url: e.target.value })} /></div>
             <datalist id="courier-list">{couriers.filter((x) => x.is_active).map((x) => <option key={x.name} value={x.name} />)}</datalist>
-            <div><label className="label" htmlFor="te">Estimated delivery</label><input id="te" type="date" className="field" value={t.eta} onChange={(e) => setT({ ...t, eta: e.target.value })} /></div>
+            <div><label className="label" htmlFor="te">Estimated delivery</label><DateInput id="te" type="date" className="field" value={t.eta} onChange={(e) => setT({ ...t, eta: e.target.value })} /></div>
           </div>
           <div className="admin-reason"><label className="label" htmlFor="tr">Reason or note (optional)</label><input id="tr" className="field" value={t.note} onChange={(e) => setT({ ...t, note: e.target.value })} /></div>
           <div className="flex flex-wrap gap-3">
