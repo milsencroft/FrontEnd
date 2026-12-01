@@ -361,6 +361,8 @@ a.admin-stat:hover, .admin-tile:hover { transform: translateY(-2px); box-shadow:
 .tl-name { font-family: var(--font-serif); font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1; letter-spacing: .01em; animation: fade-up .9s cubic-bezier(.2,.7,.2,1) .1s both; }
 .tl-place { color: rgb(var(--s-line, 214 178 112)); letter-spacing: .34em; text-transform: uppercase; font-size: .75rem; animation: fade-up .9s ease .25s both; }
 .tl-line { display: block; height: 1px; width: min(220px, 50vw); background: linear-gradient(90deg, transparent, rgb(var(--s-line, 192 158 98)), transparent); background-size: 200% 100%; animation: sweep 1.6s linear infinite; }
+.tl-overlay { position: fixed; inset: 0; z-index: 90; display: grid; background: rgb(var(--c-ivory)); animation: tl-in .35s ease both; }
+.tl-overlay .tl { min-height: 100%; }
 @keyframes tl-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* Payment result: a full-screen moment. Success draws a ring and a tick and releases a few sparks; failure draws a ring that does not close, then settles. */
