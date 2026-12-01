@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { notesList, useShop, type ShopRow } from "@/lib/useShop";
 import { notePyramid, skuTheme, themeOf } from "@/lib/skuTheme";
+import { QuietReturn } from "@/components/QuietReturn";
 import { ThemedLoader } from "@/components/ThemedLoader";
 import { AddToCart } from "@/components/AddToCart";
 import { rupees } from "@/lib/money";
@@ -34,7 +35,7 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
   useEffect(() => { if (variants.length && !variants.find((v) => v.sku === sku)) setSku(firstSku()); }, [rows]); // eslint-disable-line
   if (rows === null) return <ThemedLoader code={code} />;
   const v = variants.find((x) => x.sku === sku) ?? variants[0];
-  if (!v) return <section className="wrap py-20"><h1 className="text-4xl">Product not found</h1><p className="mt-4">This product is not in the shop right now. It may be part of a launch.</p><Link className="btn mt-8" href="/shop">Back to shop</Link></section>;
+  if (!v) return <QuietReturn code={code} />;
   const notes = notesList(v.notes);
   const related = [...new Map((rows ?? []).filter((r) => r.product_code !== code).map((r) => [r.product_code, r])).values()].slice(0, 3);
 
