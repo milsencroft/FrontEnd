@@ -22,17 +22,21 @@ export function NavProgress() {
   }, [path]);
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as HTMLElement | null)?.closest?.("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
+      if (/^\/shop\/[A-Za-z0-9-]{3,40}\/?$/.test(url.pathname)) return; // fragrance pages have their own themed screen
       if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
       clear();
       timers.current = [setTimeout(() => setPhase("line"), 80), setTimeout(() => setPhase("slow"), 900), setTimeout(() => { setPhase("idle"); setCurtain("off"); }, 12000)];
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setCurtain("in");
     };
+    // Back button / back gesture / restored page: never leave a veil behind.
+    const reset = () => { clear(); setPhase("idle"); setCurtain("off"); };
     document.addEventListener("click", onClick, true);
-    return () => { document.removeEventListener("click", onClick, true); clear(); };
+    window.addEventListener("popstate", reset); window.addEventListener("pageshow", reset);
+    return () => { document.removeEventListener("click", onClick, true); window.removeEventListener("popstate", reset); window.removeEventListener("pageshow", reset); clear(); };
   }, []);
 
   if (phase === "idle" && curtain === "off") return null;

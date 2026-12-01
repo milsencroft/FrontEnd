@@ -1,5 +1,6 @@
 "use client";
 import { Fold } from "@/components/admin/Fold";
+import { Select } from "@/components/ui/Select";
 import { Loader } from "@/components/Loader";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -44,14 +45,14 @@ function Catalogue() {
             <div><p className="font-serif text-xl">{x.name} <span className="text-sm text-charcoal/70">{x.code} · {x.region_code} · {x.family}</span></p>
               <p className="text-sm text-charcoal/70">{x.variants.map((v: any) => `${v.size_ml} ml ${rupees(v.price_paise)} (${v.sku})`).join(" · ") || "No sizes yet"}</p></div>
             <div className="flex items-center gap-2"><label className="sr-only" htmlFor={`ps${x.code}`}>Status of {x.name}</label>
-              <select id={`ps${x.code}`} className="field w-auto" value={x.status} disabled={need} onChange={(e) => run("admin_set_product_status", { p_product: x.id, p_status: e.target.value, p_reason: reason })}>{PRODUCT_STATUS.map((s) => <option key={s} value={s}>{label(PRODUCT_LABEL, s)}</option>)}</select>
+              <Select id={`ps${x.code}`} className="field w-auto" value={x.status} disabled={need} onChange={(e) => run("admin_set_product_status", { p_product: x.id, p_status: e.target.value, p_reason: reason })}>{PRODUCT_STATUS.map((s) => <option key={s} value={s}>{label(PRODUCT_LABEL, s)}</option>)}</Select>
               <button className="btn-ghost" onClick={() => { setMsg(null); setP({ code: x.code, name: x.name, region: x.region_code, family: x.family, story: x.story ?? "", notes: Array.isArray(x.notes) ? x.notes.join(", ") : "" }); setDlg("product"); }}>Edit</button></div>
           </div></li>))}</ul>
       <Modal open={dlg === "product"} onClose={() => setDlg(null)} title="Add or edit a product"><form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); void run("admin_save_product", { p_code: p.code, p_name: p.name, p_region_code: p.region, p_family: p.family, p_story: p.story || null, p_notes: p.notes.split(",").map((s) => s.trim()).filter(Boolean), p_seo_title: null, p_seo_description: null, p_reason: reason }); }}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div><label className="label" htmlFor="pc">Code (e.g. MC-KER-001)</label><input id="pc" className="field" required pattern="MC-[A-Z]{3}-[0-9]{3}" value={p.code} onChange={(e) => setP({ ...p, code: e.target.value.toUpperCase() })} /></div>
           <div><label className="label" htmlFor="pn">Name</label><input id="pn" className="field" required value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></div>
-          <div><label className="label" htmlFor="pr">Region</label><select id="pr" className="field" required value={p.region} onChange={(e) => setP({ ...p, region: e.target.value })}><option value="">Choose</option>{cat.regions.map((x: any) => <option key={x.code} value={x.code}>{x.name}</option>)}</select></div>
+          <div><label className="label" htmlFor="pr">Region</label><Select id="pr" className="field" required value={p.region} onChange={(e) => setP({ ...p, region: e.target.value })}><option value="">Choose</option>{cat.regions.map((x: any) => <option key={x.code} value={x.code}>{x.name}</option>)}</Select></div>
           <div><label className="label" htmlFor="pf">Fragrance family</label><input id="pf" className="field" required value={p.family} onChange={(e) => setP({ ...p, family: e.target.value })} /></div></div>
         <div><label className="label" htmlFor="ps">Product story</label><textarea id="ps" className="field py-2" rows={4} value={p.story} onChange={(e) => setP({ ...p, story: e.target.value })} /></div>
         <div><label className="label" htmlFor="pnotes">Approved notes (comma separated)</label><input id="pnotes" className="field" value={p.notes} onChange={(e) => setP({ ...p, notes: e.target.value })} /></div>
@@ -66,7 +67,7 @@ function Catalogue() {
         <li key={x.code} className="flex flex-wrap items-center justify-between gap-3 surface p-4">
           <div><p className="font-serif text-xl">{x.name} <span className="text-sm text-charcoal/70">{x.code} · {x.country}</span></p></div>
           <div className="flex items-center gap-2"><label className="sr-only" htmlFor={`rs${x.code}`}>Status of {x.name}</label>
-            <select id={`rs${x.code}`} className="field w-auto" value={x.status} disabled={need} onChange={(e) => run("admin_set_region_status", { p_region: x.id, p_status: e.target.value, p_reason: reason })}>{REGION_STATUS.map((s) => <option key={s} value={s}>{label(PAGE_LABEL, s)}</option>)}</select>
+            <Select id={`rs${x.code}`} className="field w-auto" value={x.status} disabled={need} onChange={(e) => run("admin_set_region_status", { p_region: x.id, p_status: e.target.value, p_reason: reason })}>{REGION_STATUS.map((s) => <option key={s} value={s}>{label(PAGE_LABEL, s)}</option>)}</Select>
             <button className="btn-ghost" onClick={() => { setMsg(null); setR({ code: x.code, name: x.name, country: x.country, description: x.description ?? "", story: x.story ?? "" }); setDlg("region"); }}>Edit</button></div>
         </li>))}</ul>
       <Modal open={dlg === "region"} onClose={() => setDlg(null)} title="Add or edit a region"><form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); void run("admin_save_region", { p_code: r.code, p_name: r.name, p_country: r.country, p_description: r.description || null, p_story: r.story || null, p_cover_image_url: null, p_seo_title: null, p_seo_description: null, p_reason: reason }); }}>

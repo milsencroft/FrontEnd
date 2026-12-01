@@ -1,5 +1,7 @@
 "use client";
 import { Empty } from "@/components/admin/Empty";
+import { Select } from "@/components/ui/Select";
+import { DateInput } from "@/components/ui/DateInput";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignedInOnly } from "@/components/Gate";
@@ -39,11 +41,11 @@ function Orders() {
       <form className="mt-8 flex flex-wrap items-end gap-3" role="search" onSubmit={(e) => e.preventDefault()}>
         <div className="min-w-[14rem] flex-1"><label className="label" htmlFor="oq">Search</label><input id="oq" className="field" placeholder="Order ID, name, phone, email, product, tracking" value={f.q} onChange={set("q")} /></div>
         <details className="admin-filters"><summary className="btn-ghost cursor-pointer">Filters</summary><div className="mt-3 flex flex-wrap items-end gap-3">
-        <div><label className="label" htmlFor="op">Payment</label><select id="op" className="field w-auto" value={f.payment} onChange={set("payment")}><option value="">All</option>{Object.entries(PAYMENT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-        <div><label className="label" htmlFor="of">Status</label><select id="of" className="field w-auto" value={f.fulfilment} onChange={set("fulfilment")}><option value="">All</option>{Object.entries(FULFIL_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-        <div><label className="label" htmlFor="ot">Type</label><select id="ot" className="field w-auto" value={f.type} onChange={set("type")}><option value="">All</option>{Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-        <div><label className="label" htmlFor="od1">From</label><input id="od1" type="date" className="field w-auto" value={f.from} onChange={set("from")} /></div>
-        <div><label className="label" htmlFor="od2">To</label><input id="od2" type="date" className="field w-auto" value={f.to} onChange={set("to")} /></div>
+        <div><label className="label" htmlFor="op">Payment</label><Select id="op" className="field w-auto" value={f.payment} onChange={set("payment")}><option value="">All</option>{Object.entries(PAYMENT_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></div>
+        <div><label className="label" htmlFor="of">Status</label><Select id="of" className="field w-auto" value={f.fulfilment} onChange={set("fulfilment")}><option value="">All</option>{Object.entries(FULFIL_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></div>
+        <div><label className="label" htmlFor="ot">Type</label><Select id="ot" className="field w-auto" value={f.type} onChange={set("type")}><option value="">All</option>{Object.entries(TYPE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></div>
+        <div><label className="label" htmlFor="od1">From</label><DateInput id="od1" type="date" className="field w-auto" value={f.from} onChange={set("from")} /></div>
+        <div><label className="label" htmlFor="od2">To</label><DateInput id="od2" type="date" className="field w-auto" value={f.to} onChange={set("to")} /></div>
         </div></details>
         <button type="button" className="btn-ghost" onClick={exportCsv}>Export CSV</button>
       </form>
