@@ -1,5 +1,6 @@
 "use client";
 import { Loader } from "@/components/Loader";
+import { Select } from "@/components/ui/Select";
 import Link from "next/link";
 import { openProduct } from "@/components/ProductTransition";
 import { PageHero } from "@/components/PageHero";
@@ -39,9 +40,9 @@ export function ShopClient({ initialRows, initialBundles }: { initialRows?: Shop
     <section className="wrap py-16">
       <form role="search" aria-label="Filter products" className="mt-10 flex flex-wrap items-end gap-4" onSubmit={(e) => e.preventDefault()}>
         <div><label className="label" htmlFor="q">Search</label><input id="q" className="field w-56" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-        <div><label className="label" htmlFor="rg">Region</label><select id="rg" className={sel} value={region} onChange={(e) => setRegion(e.target.value)}><option value="">All</option>{regions.map((r) => <option key={r}>{r}</option>)}</select></div>
-        <div><label className="label" htmlFor="fm">Family</label><select id="fm" className={sel} value={family} onChange={(e) => setFamily(e.target.value)}><option value="">All</option>{families.map((r) => <option key={r}>{r}</option>)}</select></div>
-        <div><label className="label" htmlFor="so">Sort</label><select id="so" className={sel} value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div>
+        <div><label className="label" htmlFor="rg">Region</label><Select id="rg" className={sel} value={region} onChange={(e) => setRegion(e.target.value)}><option value="">All</option>{regions.map((r) => <option key={r}>{r}</option>)}</Select></div>
+        <div><label className="label" htmlFor="fm">Family</label><Select id="fm" className={sel} value={family} onChange={(e) => setFamily(e.target.value)}><option value="">All</option>{families.map((r) => <option key={r}>{r}</option>)}</Select></div>
+        <div><label className="label" htmlFor="so">Sort</label><Select id="so" className={sel} value={sort} onChange={(e) => setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></Select></div>
         <label className="flex min-h-[44px] items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />In stock only</label>
       </form>
       {rows === null && <Loader />}

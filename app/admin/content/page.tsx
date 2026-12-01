@@ -1,5 +1,6 @@
 "use client";
 import { Empty } from "@/components/admin/Empty";
+import { Select } from "@/components/ui/Select";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { SignedInOnly } from "@/components/Gate";
@@ -44,7 +45,7 @@ function Editor() {
           </div></li>)}</ul>
       <Modal open={open} onClose={() => setOpen(false)} title="Write or edit a page">
       <form onSubmit={save} className="grid gap-3">
-        <div><label className="label" htmlFor="k">Type</label><select id="k" className="field" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="journal">Journal entry</option><option value="legal">Policy page (privacy, terms, shipping, returns)</option></select></div>
+        <div><label className="label" htmlFor="k">Type</label><Select id="k" className="field" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}><option value="journal">Journal entry</option><option value="legal">Policy page (privacy, terms, shipping, returns)</option></Select></div>
         <div><label className="label" htmlFor="s">Page address (e.g. privacy, shipping, a-morning-in-munnar)</label><input id="s" className="field" required pattern="[a-z0-9\-]{2,60}" value={f.slug} onChange={(e) => setF({ ...f, slug: e.target.value })} /></div>
         <div><label className="label" htmlFor="t">Title</label><input id="t" className="field" required maxLength={160} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></div>
         <div><label className="label" htmlFor="su">Short summary (journal list)</label><input id="su" className="field" maxLength={400} value={f.summary} onChange={(e) => setF({ ...f, summary: e.target.value })} /></div>

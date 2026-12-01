@@ -46,8 +46,14 @@ export function ProductTransition() {
     return () => { window.removeEventListener(EVENT, onEvent); document.removeEventListener("click", onClick, true); };
   }, [start, path]);
 
-  // The page is there: let the screen fade out shortly after.
+  // Back button or back gesture while the screen is up: drop the pending move so nothing pushes the visitor forward again.
   useEffect(() => {
+    const cancel = () => { if (!target.current) return; clear(); target.current = null; setCode(null); };
+    window.addEventListener("popstate", cancel); window.addEventListener("pageshow", cancel);
+    return () => { window.removeEventListener("popstate", cancel); window.removeEventListener("pageshow", cancel); };
+  }, []);
+  useEffect(() => {
+    if (target.current && path !== target.current) { clear(); target.current = null; setCode(null); return; }
     if (!target.current || path !== target.current) return;
     clear();
     const t = window.setTimeout(() => { target.current = null; setCode(null); }, 500);

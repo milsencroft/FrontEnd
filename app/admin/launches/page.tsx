@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
+import { Select } from "@/components/ui/Select";
 import { SignedInOnly } from "@/components/Gate";
 import { Loader } from "@/components/Loader";
 import { db } from "@/lib/api";
@@ -22,8 +23,8 @@ function Launches() {
         <div key={l.id} className="card grid gap-3 sm:grid-cols-[1fr_auto_auto] items-end">
           <div><p className="font-serif text-xl">{l.name} <span className="text-sm">({l.code})</span></p><p className="text-sm">Capacity {l.capacity}</p></div>
           <div><label className="label" htmlFor={`s${l.id}`}>Status</label>
-            <select id={`s${l.id}`} className="field" value={l.status} disabled={!reason.trim()} onChange={async (e) => { const { error } = await db.rpc("admin_set_launch_status", { p_launch: l.id, p_status: e.target.value, p_reason: reason }); setNote(msg(error)); void load(); }}>
-              {LAUNCH_STATUS.map((s) => <option key={s} value={s}>{label(LAUNCH_LABEL, s)}</option>)}</select></div>
+            <Select id={`s${l.id}`} className="field" value={l.status} disabled={!reason.trim()} onChange={async (e) => { const { error } = await db.rpc("admin_set_launch_status", { p_launch: l.id, p_status: e.target.value, p_reason: reason }); setNote(msg(error)); void load(); }}>
+              {LAUNCH_STATUS.map((s) => <option key={s} value={s}>{label(LAUNCH_LABEL, s)}</option>)}</Select></div>
           <div><label className="label" htmlFor={`c${l.id}`}>Capacity</label>
             <input id={`c${l.id}`} className="field" type="number" min={1} defaultValue={l.capacity} disabled={!reason.trim()} onBlur={async (e) => { const n = Number(e.target.value); if (n === l.capacity) return; const { error } = await db.rpc("admin_set_launch_capacity", { p_launch: l.id, p_capacity: n, p_reason: reason }); setNote(msg(error)); void load(); }} /></div>
         </div>))}

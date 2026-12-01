@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Stepper } from "@/components/ui/Stepper";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import type { LineRef } from "@/lib/api";
@@ -22,10 +23,7 @@ export function AddToCart({ line, max, id, compact = false, onAdded }: { line: L
   return (
     <div>
       <div className="flex flex-wrap items-end gap-3">
-        <div><label className="label" htmlFor={`qty-${id}`}>Quantity</label>
-          <select id={`qty-${id}`} className={`field ${compact ? "w-20" : "w-24"}`} value={q} onChange={(e) => setQty(Number(e.target.value))}>
-            {Array.from({ length: limit }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}
-          </select></div>
+        <div><p className="label" id={`qty-${id}`}>Quantity</p><Stepper value={q} max={limit} onChange={setQty} label="Quantity" /></div>
         <button className="btn" disabled={busy || loading} onClick={async () => { setBusy(true); const ok = await add(line, q); setBusy(false); if (ok) onAdded?.(); }}>Add to cart</button>
       </div>
       {limit < 5 && <p className="mt-2 text-sm text-charcoal/70">Only {limit} available.</p>}
