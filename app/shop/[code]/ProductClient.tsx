@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { notesList, useShop, type ShopRow } from "@/lib/useShop";
+import { DryDown } from "@/components/DryDown";
 import { notePyramid, skuTheme, themeOf } from "@/lib/skuTheme";
 import { QuietReturn } from "@/components/QuietReturn";
 import { ThemedLoader } from "@/components/ThemedLoader";
@@ -51,8 +52,7 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
           {v.story && <p className="mt-6 font-serif text-xl italic leading-snug">{v.story}</p>}
           <span aria-hidden className="sku-rule mt-6" />
           {notePyramid(notes)
-            ? <dl className="mt-6 grid gap-4">{notePyramid(notes)!.map((r) => (
-                <div key={r.label} className="grid gap-1 sm:grid-cols-[5rem_1fr] sm:gap-4"><dt className="sku-label text-sm">{r.label}</dt><dd>{r.items.join(" · ")}</dd></div>))}</dl>
+            ? <DryDown layers={notePyramid(notes)!} />
             : notes.length > 0 && <p className="mt-6"><span className="sku-label">Notes: </span>{notes.join(", ")}</p>}
           <fieldset className="mt-8"><legend className="label">Size</legend>
             <div className="flex flex-wrap gap-3">{variants.map((x) => (
