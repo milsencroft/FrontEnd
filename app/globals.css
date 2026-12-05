@@ -409,3 +409,22 @@ a.admin-stat:hover, .admin-tile:hover { transform: translateY(-2px); box-shadow:
 .cs-toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 88; transform: translateX(-50%); max-width: calc(100vw - 2rem); padding: .8rem 1.25rem; border-radius: 999px; background: rgb(var(--c-charcoal)); color: rgb(var(--c-ivory)); font-size: .9rem; box-shadow: 0 12px 30px -12px rgb(0 0 0 / .6); animation: fade-up .3s ease both; }
 input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Scroll and pointer effects: ripples, flashlight notes, the place tide. All switch off with reduced motion. */
+.ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 1px solid rgb(var(--c-ivory) / .55); border-radius: 50%; animation: ripple 1.6s cubic-bezier(.2,.6,.3,1) forwards; }
+.ripple-big { animation-duration: 2.4s; border-color: rgb(var(--c-ivory) / .75); }
+@keyframes ripple { to { transform: scale(14); opacity: 0; } }
+.ripple::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgb(var(--c-ivory) / .3); border-radius: 50%; }
+.lantern { --lx: 30%; --ly: 40%; }
+.lantern-text { color: transparent; background: radial-gradient(260px circle at var(--lx) var(--ly), rgb(var(--c-ivory)) 0, rgb(var(--c-ivory) / .08) 100%); background-clip: text; -webkit-background-clip: text; background-attachment: fixed; }
+.lantern[data-lit="true"] .lantern-text { color: rgb(var(--c-ivory) / .9); background: none; }
+.tide { --tide: 0; }
+.tide-japan { clip-path: circle(calc(var(--tide) * 150%) at 50% 100%); }
+.tide-word { grid-area: 1 / 1; }
+.tide-a { opacity: calc(1 - var(--tide) * 2.2); transform: translateY(calc(var(--tide) * -40px)); filter: blur(calc(var(--tide) * 6px)); }
+.tide-b { opacity: calc((var(--tide) - .45) * 2.2); transform: translateY(calc((1 - var(--tide)) * 40px)); }
+@media (prefers-reduced-motion: reduce) {
+  .ripple { display: none; }
+  .tide { height: auto; } .tide > div { position: static; height: auto; } .tide-japan { display: none; }
+  .tide-word { grid-area: auto; opacity: 1; transform: none; filter: none; padding-block: 3rem; } .tide-a { background: rgb(var(--c-ivory) / 0); }
+}
