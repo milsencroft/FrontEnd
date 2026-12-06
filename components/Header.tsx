@@ -8,8 +8,8 @@ import { useAvailability } from "@/lib/useAvailability";
 import { signInWithGoogle, signOut } from "@/lib/supabase";
 
 const LEFT: [string, string][] = [["/collections", "Collections"], ["/shop", "Shop"], ["/launch", "Launch"], ["/society", "The Society"]];
-const RIGHT: [string, string][] = [["/philosophy", "Our Philosophy"], ["/journal", "Journal"]];
-const ALL: [string, string][] = [["/shop", "Shop"], ["/collections", "Collections"], ["/launch", "Launch"], ["/society", "The Society"], ["/philosophy", "Our Philosophy"], ["/journal", "Journal"], ["/contact", "Contact"]];
+const RIGHT: [string, string][] = [["/find", "Find yours"], ["/philosophy", "Our Philosophy"], ["/journal", "Journal"]];
+const ALL: [string, string][] = [["/shop", "Shop"], ["/collections", "Collections"], ["/launch", "Launch"], ["/society", "The Society"], ["/find", "Find yours"], ["/philosophy", "Our Philosophy"], ["/journal", "Journal"], ["/contact", "Contact"]];
 
 /* eslint-disable @next/next/no-img-element */
 export function Header() {

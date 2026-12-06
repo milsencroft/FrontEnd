@@ -451,3 +451,16 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 .sku-hero.sku-reimei::after { background: radial-gradient(60% 40% at 20% 70%, rgb(var(--s-spark) / .35), transparent 70%), radial-gradient(50% 35% at 80% 40%, rgb(var(--s-spark) / .25), transparent 70%); filter: blur(30px); animation: mist-drift 16s ease-in-out infinite alternate; }
 @keyframes mist-drift { to { transform: translateX(8%) translateY(-4%); } }
 @media (prefers-reduced-motion: reduce) { .sku-hero.sku-pulari::after, .sku-hero.sku-reimei::after { animation: none; } }
+
+/* Ambient sound switch, tap feedback and the scent finder. */
+.snd { position: fixed; left: 14px; bottom: 14px; z-index: 60; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgb(var(--c-stone) / .6); background: rgb(var(--c-ivory) / .85); color: rgb(var(--c-charcoal)); backdrop-filter: blur(8px); transition: transform .2s, box-shadow .4s; }
+.snd[data-on="true"] { box-shadow: 0 0 0 6px rgb(var(--c-stone) / .15), 0 0 24px 2px rgb(var(--c-stone) / .35); animation: snd-breathe 3.2s ease-in-out infinite; }
+@keyframes snd-breathe { 50% { box-shadow: 0 0 0 10px rgb(var(--c-stone) / .06), 0 0 30px 4px rgb(var(--c-stone) / .25); } }
+.snd[data-hide="true"] { opacity: 0; pointer-events: none; }
+.btn:active, .btn-light:active, .btn-ghost:active { transform: scale(.96); }
+.btn, .btn-light, .btn-ghost { transition: transform .15s ease, background-color .3s, color .3s, border-color .3s; }
+.find-opt { display: block; width: 100%; min-height: 64px; padding: 1rem 1.25rem; text-align: left; border: 1px solid rgb(var(--c-stone) / .5); border-radius: 18px; background: rgb(var(--c-ivory) / .04); transition: transform .25s, border-color .25s, background .25s; animation: fade-up .5s both; }
+.find-opt:hover, .find-opt:focus-visible { transform: translateY(-3px); border-color: rgb(var(--s-line, 200 180 120)); background: rgb(var(--s-wash, 40 60 50) / .22); }
+.find-opt:active { transform: scale(.98); }
+.find-stage { transition: background .9s ease; background: radial-gradient(900px circle at 20% 0%, rgb(var(--s-wash, 36 56 45) / .45), transparent 62%), radial-gradient(700px circle at 100% 100%, rgb(var(--s-spark, 120 140 100) / .18), transparent 60%); }
+@media (prefers-reduced-motion: reduce) { .snd[data-on="true"] { animation: none; } .find-opt { animation: none; } }

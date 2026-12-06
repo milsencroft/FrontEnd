@@ -5,7 +5,7 @@ import type { PageRow } from "@/components/PageBody";
 import type { ShopRow } from "../useShop";
 
 /** Public, indexable pages that exist without any data. Utility, account and thin pages are left out on purpose. */
-export const STATIC_PATHS = ["/", "/shop", "/collections", "/launch", "/society", "/philosophy", "/journal", "/contact"];
+export const STATIC_PATHS = ["/", "/shop", "/collections", "/launch", "/society", "/find", "/philosophy", "/journal", "/contact"];
 
 export function buildSitemap(input: { catalogue?: ShopRow[]; journal?: PageRow[]; legal?: PageRow[]; launchOpen?: boolean }, base = SITE_URL): MetadataRoute.Sitemap {
   const at = (p: string, lastModified?: string | null): MetadataRoute.Sitemap[number] => ({
