@@ -38,8 +38,20 @@ export function ScrollEffects() {
     };
     let t = 0; const later = () => { if (!t) t = requestAnimationFrame(() => { t = 0; scan(); }); };
     scan();
+    // Safety net for phones: if the observer misses an element (address bar resizing, sticky or transformed parents), a scroll check reveals it anyway.
+    let chk = 0;
+    const sweep = () => {
+      chk = 0;
+      document.querySelectorAll<HTMLElement>(".rv:not(.rv-in)").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight * 0.96) { el.classList.add("rv-in"); io.unobserve(el); }
+      });
+    };
+    const kick = () => { if (!chk) chk = requestAnimationFrame(sweep); };
+    window.addEventListener("scroll", kick, { passive: true }); window.addEventListener("touchmove", kick, { passive: true }); window.addEventListener("resize", kick);
+    const failsafe = window.setTimeout(sweep, 1500);
     const mo = new MutationObserver(later); const main = document.querySelector("main"); if (main) mo.observe(main, { childList: true, subtree: true });
-    return () => { mo.disconnect(); io.disconnect(); if (t) cancelAnimationFrame(t); document.querySelectorAll(".rv").forEach((el) => el.classList.remove("rv", "rv-in")); };
+    return () => { window.removeEventListener("scroll", kick); window.removeEventListener("touchmove", kick); window.removeEventListener("resize", kick); window.clearTimeout(failsafe); if (chk) cancelAnimationFrame(chk); mo.disconnect(); io.disconnect(); if (t) cancelAnimationFrame(t); document.querySelectorAll(".rv").forEach((el) => el.classList.remove("rv", "rv-in")); };
   }, [path]);
 
   return <div ref={bar} className="scroll-progress" aria-hidden />;
