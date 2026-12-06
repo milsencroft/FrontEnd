@@ -4,6 +4,7 @@ import { Stepper } from "@/components/ui/Stepper";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
 import type { LineRef } from "@/lib/api";
+import { flyToCart, haptic } from "@/lib/feel";
 
 /** Quantity picker and add button. The picker offers only what is available; the backend enforces it again. */
 export function AddToCart({ line, max, id, compact = false, onAdded }: { line: LineRef; max: number; id: string; compact?: boolean; onAdded?: () => void }) {
@@ -24,7 +25,7 @@ export function AddToCart({ line, max, id, compact = false, onAdded }: { line: L
     <div>
       <div className="flex flex-wrap items-end gap-3">
         <div><p className="label" id={`qty-${id}`}>Quantity</p><Stepper value={q} max={limit} onChange={setQty} label="Quantity" /></div>
-        <button className="btn" disabled={busy || loading} onClick={async () => { setBusy(true); const ok = await add(line, q); setBusy(false); if (ok) onAdded?.(); }}>Add to cart</button>
+        <button className="btn" disabled={busy || loading} onClick={async (e) => { const el = e.currentTarget; setBusy(true); const ok = await add(line, q); setBusy(false); if (ok) { haptic(16); flyToCart(el); onAdded?.(); } }}>Add to cart</button>
       </div>
       {limit < 5 && <p className="mt-2 text-sm text-charcoal/70">Only {limit} available.</p>}
       {notice && <p role="status" className="mt-2 text-sm">{notice}</p>}
