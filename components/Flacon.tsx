@@ -1,5 +1,6 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { haptic } from "@/lib/feel";
 
 export type Tone = "sage" | "bronze" | "stone";
 const LIQUID: Record<Tone, string> = { sage: "fill-sage", bronze: "fill-bronze", stone: "fill-stone" };
@@ -13,10 +14,13 @@ export function Flacon({ tone, label, interactive = true, className = "" }: { to
     const x = ((e.clientX - r.left) / r.width - 0.5) * 2, y = ((e.clientY - r.top) / r.height - 0.5) * 2;
     ref.current.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 5}deg)`;
   };
+  const [puff, setPuff] = useState(0);
+  const spray = () => { if (!interactive) return; haptic(18); setPuff((n) => n + 1); };
   const leave = () => { if (ref.current) ref.current.style.transform = ""; };
   return (
-    <div className={className} onPointerMove={move} onPointerLeave={leave}>
-      <div ref={ref} className="flacon mx-auto w-full max-w-[260px]">
+    <div className={`${className} relative`} onPointerMove={move} onPointerLeave={leave} onClick={spray}>
+      <span key={puff} aria-hidden className="dd-mist absolute left-1/2 top-[6%]" style={{ position: "absolute" }}>{puff > 0 && Array.from({ length: 22 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i / 22) * 110 - 55 - 90}deg`, ["--d" as string]: `${50 + ((i * 41) % 110)}px`, ["--t" as string]: `${900 + ((i * 53) % 900)}ms` }} />)}</span>
+      <div ref={ref} className="flacon mx-auto w-full max-w-[260px] cursor-pointer">
         <svg viewBox="0 0 200 320" role="img" aria-label={`${label}, 50 ml flacon`} className="block h-auto w-full">
           <defs>
             <linearGradient id={`sheen-${tone}`} x1="0" x2="1">
