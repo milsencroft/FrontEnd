@@ -416,8 +416,10 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 @keyframes ripple { to { transform: scale(14); opacity: 0; } }
 .ripple::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgb(var(--c-ivory) / .3); border-radius: 50%; }
 .lantern { --lx: 30%; --ly: 40%; }
-.lantern-text { color: transparent; background: radial-gradient(260px circle at var(--lx) var(--ly), rgb(var(--c-ivory)) 0, rgb(var(--c-ivory) / .08) 100%); background-clip: text; -webkit-background-clip: text; background-attachment: fixed; }
-.lantern[data-lit="true"] .lantern-text { color: rgb(var(--c-ivory) / .9); background: none; }
+.lantern-dim { color: rgb(var(--c-ivory) / .22); }
+.lantern-lit { pointer-events: none; -webkit-mask-image: radial-gradient(circle 170px at var(--lx) var(--ly), #000 0%, rgba(0,0,0,.55) 55%, transparent 100%); mask-image: radial-gradient(circle 170px at var(--lx) var(--ly), #000 0%, rgba(0,0,0,.55) 55%, transparent 100%); }
+.lantern[data-lit="true"] .lantern-lit { display: none; }
+.lantern[data-lit="true"] .lantern-dim { color: rgb(var(--c-ivory) / .9); }
 .tide { --tide: 0; }
 .tide-japan { clip-path: circle(calc(var(--tide) * 150%) at 50% 100%); }
 .tide-word { grid-area: 1 / 1; }
