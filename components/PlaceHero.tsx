@@ -10,6 +10,7 @@ import { useShop } from "@/lib/useShop";
 import { Split } from "./Split";
 import { rupees } from "@/lib/money";
 import { Ripples } from "./home/Ripples";
+import { ScentField } from "./home/ScentField";
 
 const PLACES = [
   { id: "kerala", tab: "Keralam", name: "Pulari", region: "Keralam", bg: "bg-kerala", tone: "stone" as Tone, line: "Inspired by the first monsoon rain of Keralam." },
@@ -43,6 +44,7 @@ export function PlaceHero() {
     <section ref={box} onPointerMove={light} aria-label="Keralam and Japan" className={`${p.id === "japan" ? "region-japan" : "region-keralam"} dark-surface relative isolate overflow-hidden text-ivory transition-colors duration-700 ${p.bg}/55`}>
       <div aria-hidden className="absolute inset-0 -z-[1] bg-gradient-to-t from-black/80 via-black/50 to-black/55" />
       <div aria-hidden className="grain" />
+      <ScentField host={box} />
       <Ripples target={box} />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(520px circle at var(--x, 70%) var(--y, 30%), rgb(var(--c-ivory) / 0.16), transparent 60%)" }} />
       <div className="wrap relative grid min-h-[640px] items-center gap-10 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">

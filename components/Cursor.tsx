@@ -17,6 +17,7 @@ export function Cursor() {
       x = e.clientX; y = e.clientY; el.dataset.on = "1";
       const hot = (e.target as Element | null)?.closest("a, button, summary, [role=button], .btn, .btn-light, .btn-ghost, [data-tilt]");
       el.dataset.hot = hot ? "1" : "0";
+      el.dataset.label = (e.target as Element | null)?.closest<HTMLElement>("[data-cursor]")?.dataset.cursor ?? "";
       el.dataset.field = (e.target as Element | null)?.closest("input, textarea, select") ? "1" : "0";
       if (!raf) raf = requestAnimationFrame(loop);
     };

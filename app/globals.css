@@ -453,17 +453,12 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 @media (prefers-reduced-motion: reduce) { .sku-hero.sku-pulari::after, .sku-hero.sku-reimei::after { animation: none; } }
 
 /* Ambient sound switch, tap feedback and the scent finder. */
-.snd { position: fixed; left: 14px; bottom: 14px; z-index: 60; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgb(var(--c-stone) / .6); background: rgb(var(--c-ivory) / .85); color: rgb(var(--c-charcoal)); backdrop-filter: blur(8px); transition: transform .2s, box-shadow .4s; }
-.snd[data-on="true"] { box-shadow: 0 0 0 6px rgb(var(--c-stone) / .15), 0 0 24px 2px rgb(var(--c-stone) / .35); animation: snd-breathe 3.2s ease-in-out infinite; }
-@keyframes snd-breathe { 50% { box-shadow: 0 0 0 10px rgb(var(--c-stone) / .06), 0 0 30px 4px rgb(var(--c-stone) / .25); } }
-.snd[data-hide="true"] { opacity: 0; pointer-events: none; }
 .btn:active, .btn-light:active, .btn-ghost:active { transform: scale(.96); }
 .btn, .btn-light, .btn-ghost { transition: transform .15s ease, background-color .3s, color .3s, border-color .3s; }
 .find-opt { display: block; width: 100%; min-height: 64px; padding: 1rem 1.25rem; text-align: left; border: 1px solid rgb(var(--c-stone) / .5); border-radius: 18px; background: rgb(var(--c-ivory) / .04); transition: transform .25s, border-color .25s, background .25s; animation: fade-up .5s both; }
 .find-opt:hover, .find-opt:focus-visible { transform: translateY(-3px); border-color: rgb(var(--s-line, 200 180 120)); background: rgb(var(--s-wash, 40 60 50) / .22); }
 .find-opt:active { transform: scale(.98); }
 .find-stage { transition: background .9s ease; background: radial-gradient(900px circle at 20% 0%, rgb(var(--s-wash, 36 56 45) / .45), transparent 62%), radial-gradient(700px circle at 100% 100%, rgb(var(--s-spark, 120 140 100) / .18), transparent 60%); }
-@media (prefers-reduced-motion: reduce) { .snd[data-on="true"] { animation: none; } .find-opt { animation: none; } }
 
 /* ════════ Spatial interface ════════
    Panels are glass floating at different depths: a lit top edge, a soft inner glow, a long shadow, and a slight shift against
@@ -492,14 +487,32 @@ main .flacon { translate: calc(var(--px) * 14px) calc(var(--py) * 8px); }
 /* Header: a floating glass capsule, not a bar across the page. */
 header.spatial-bar { top: 10px; margin: 10px 10px 0; border: 0; border-radius: 999px; background: linear-gradient(150deg, rgb(255 255 255 / .12), rgb(255 255 255 / .03)), rgb(var(--c-ivory) / .78); box-shadow: var(--glass-edge), var(--glass-depth); }
 header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
-.snd { background: linear-gradient(150deg, rgb(255 255 255 / .12), rgb(255 255 255 / .03)), rgb(var(--c-ivory) / .88); box-shadow: var(--glass-edge), var(--glass-depth); }
-/* Bottom dock (phones and tablets). */
-.dock { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 45; display: flex; gap: .15rem; padding: .35rem; transform: translateX(-50%); border-radius: 999px; background: linear-gradient(150deg, rgb(255 255 255 / .14), rgb(255 255 255 / .04)), rgb(var(--c-ivory) / .82); box-shadow: var(--glass-edge), var(--glass-depth); }
-.dock-item { position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-width: 56px; min-height: 52px; padding: 0 .5rem; border-radius: 999px; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--c-charcoal) / .75); transition: background .3s, color .3s, transform .2s; }
-.dock-item:active { transform: scale(.93); }
-.dock-item[aria-current="page"] { color: rgb(var(--c-charcoal)); background: linear-gradient(150deg, rgb(255 255 255 / .20), rgb(255 255 255 / .06)); box-shadow: var(--glass-edge); }
-.dock-count { position: absolute; top: 4px; right: 10px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: rgb(var(--c-brass)); color: rgb(var(--c-ivory)); font-size: .65rem; line-height: 16px; text-align: center; font-weight: 500; }
-@media (min-width: 1024px) { .dock { display: none; } }
-@media (max-width: 1023px) { body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); } .snd { left: auto; right: 10px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 42px; height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .surface, .card, .surface-glass, main h1, main .flacon { translate: none; } }
-@media print { .dock, .snd { display: none !important; } .surface, .card { box-shadow: none; background: none; } }
+@media print { .surface, .card { box-shadow: none; background: none; } }
+
+/* ════════ Future layer: scent field, decoding labels, HUD rail, holographic sheen, note orbits ════════ */
+.hud { position: fixed; right: 14px; top: 50%; z-index: 40; display: none; transform: translateY(-50%); flex-direction: column; align-items: center; gap: .6rem; font-size: .6rem; letter-spacing: .3em; color: rgb(var(--c-charcoal) / .6); writing-mode: vertical-rl; pointer-events: none; }
+.hud > div { display: flex; flex-direction: column; gap: 5px; writing-mode: horizontal-tb; }
+.hud i { display: block; width: 8px; height: 1px; background: rgb(var(--c-charcoal) / .25); transition: width .3s, background .3s; }
+.hud i[data-on="1"] { width: 16px; background: rgb(var(--c-brass)); }
+.hud output { writing-mode: horizontal-tb; font-variant-numeric: tabular-nums; letter-spacing: .15em; color: rgb(var(--c-brass)); }
+@media (min-width: 1100px) { .hud { display: flex; } }
+/* Holographic sheen on shop cards: colour sweeps across the glass with the pointer. */
+.sku-card::after { opacity: 0; background: conic-gradient(from calc(var(--sx, 50) * 3.6deg) at var(--sx, 50%) var(--sy, 50%), rgb(255 120 200 / .22), rgb(120 220 255 / .22), rgb(255 240 150 / .22), rgb(150 255 190 / .22), rgb(255 120 200 / .22)); mix-blend-mode: soft-light; transition: opacity .4s; }
+.sku-card:hover::after { opacity: 1; }
+/* Cursor ring carries a word over things you can open. */
+.cursor-ring[data-label]:not([data-label=""]) { width: 86px; height: 86px; background-color: rgb(var(--c-bronze) / .16); display: grid; place-items: center; }
+.cursor-ring[data-label]:not([data-label=""])::after { content: attr(data-label); font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: rgb(var(--c-charcoal)); }
+/* Note orbits */
+.orbit-ring { fill: none; stroke: rgb(var(--s-line, 200 180 120) / .3); stroke-width: .6; stroke-dasharray: 2 5; }
+.orbit-spin { transform-box: view-box; transform-origin: 0 0; animation: orbit-turn 60s linear infinite; }
+.orbit-spin-1 { animation-duration: 44s; animation-direction: reverse; } .orbit-spin-2 { animation-duration: 30s; }
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+.orbit-node { cursor: pointer; outline: none; }
+.orbit-dot { fill: rgb(var(--s-spark, 214 178 112)); filter: drop-shadow(0 0 5px rgb(var(--s-spark, 214 178 112) / .9)); transition: r .25s; }
+.orbit-node:hover .orbit-dot, .orbit-node:focus-visible .orbit-dot { r: 7; }
+.orbit:hover .orbit-spin { animation-play-state: paused; }
+.orbit-label { fill: rgb(var(--c-charcoal) / .6); font-size: 8px; letter-spacing: .3em; }
+.orbit-name { margin: 0; text-align: center; font-family: var(--font-serif); font-size: 12px; line-height: 1.15; color: rgb(var(--c-charcoal)); }
+@media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
+@media print { .hud { display: none !important; } }
