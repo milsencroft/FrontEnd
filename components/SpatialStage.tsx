@@ -1,8 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { useCart } from "@/lib/cart";
 
 /**
  * Spatial layer. Sets how far the viewer's pointer (or phone tilt) is from the centre as --px / --py (-1 to 1),
@@ -34,31 +31,6 @@ export function SpatialStage() {
     window.addEventListener("deviceorientation", tilt, { passive: true });
     return () => { document.removeEventListener("pointermove", move); window.removeEventListener("deviceorientation", tilt); if (raf) cancelAnimationFrame(raf); };
   }, []);
-  return <Dock />;
+  return null;
 }
 
-const I = {
-  home: <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" />,
-  shop: <><path d="M5 8h14l-1 12H6z" /><path d="M9 8a3 3 0 0 1 6 0" /></>,
-  find: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>,
-  cart: <><path d="M3 4h3l2.5 11h9L20 7H7" /><circle cx="10" cy="19" r="1.2" /><circle cx="17" cy="19" r="1.2" /></>,
-};
-/** A floating bar of the four places people go most, on phones and tablets. */
-function Dock() {
-  const path = usePathname(); const { count } = useCart();
-  if (path.startsWith("/admin") || path.startsWith("/auth")) return null;
-  const items: [string, string, keyof typeof I][] = [["/", "Home", "home"], ["/shop", "Shop", "shop"], ["/find", "Find", "find"], ["/cart", "Cart", "cart"]];
-  return (
-    <nav aria-label="Quick" className="dock">
-      {items.map(([h, l, k]) => {
-        const on = h === "/" ? path === "/" : path.startsWith(h);
-        return (
-          <Link key={h} href={h} aria-current={on ? "page" : undefined} className="dock-item">
-            <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">{I[k]}</svg>
-            <span>{l}</span>{k === "cart" && count > 0 && <b className="dock-count">{count}</b>}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
