@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { notesList, useShop, type ShopRow } from "@/lib/useShop";
 import { DryDown } from "@/components/DryDown";
+import { NoteOrbit } from "@/components/NoteOrbit";
 import { notePyramid, skuTheme, themeOf } from "@/lib/skuTheme";
 import { QuietReturn } from "@/components/QuietReturn";
 import { ThemedLoader } from "@/components/ThemedLoader";
@@ -44,7 +45,7 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
     <section className="wrap py-16">
       <nav aria-label="Breadcrumb" className="text-sm"><ol className="flex flex-wrap items-center gap-2"><li><Link href="/" className="underline underline-offset-4">Home</Link></li><li aria-hidden>/</li><li><Link href="/shop" className="underline underline-offset-4">Shop</Link></li><li aria-hidden>/</li><li aria-current="page">{v.product_name}</li></ol></nav>
       <div className={`sku-hero mt-8 grid gap-12 md:grid-cols-2 ${skuTheme(v.product_code)}`}>
-        <div className="md:sticky md:top-24 md:self-start"><Gallery images={imagesOf(v.images)} fallback={<Flacon tone={v.region_name === "Japan" ? "bronze" : "sage"} label={v.product_name.split(" ")[0]} />} /></div>
+        <div className="md:sticky md:top-24 md:self-start"><Gallery images={imagesOf(v.images)} fallback={<Flacon tone={v.region_name === "Japan" ? "bronze" : "sage"} label={v.product_name.split(" ")[0]} />} />{notePyramid(notes) && <NoteOrbit layers={notePyramid(notes)!} />}</div>
         <div>
           <p className="sku-label text-sm">{v.region_name} · {v.family}</p>
           <h1 className="mt-2 text-5xl sm:text-6xl">{v.product_name}</h1>

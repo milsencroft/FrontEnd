@@ -18,7 +18,7 @@ export function Flacon({ tone, label, interactive = true, className = "" }: { to
   const spray = () => { if (!interactive) return; haptic(18); setPuff((n) => n + 1); };
   const leave = () => { if (ref.current) ref.current.style.transform = ""; };
   return (
-    <div className={`${className} relative`} onPointerMove={move} onPointerLeave={leave} onClick={spray}>
+    <div data-cursor="Spray" className={`${className} relative`} onPointerMove={move} onPointerLeave={leave} onClick={spray}>
       <span key={puff} aria-hidden className="dd-mist absolute left-1/2 top-[6%]" style={{ position: "absolute" }}>{puff > 0 && Array.from({ length: 22 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${(i / 22) * 110 - 55 - 90}deg`, ["--d" as string]: `${50 + ((i * 41) % 110)}px`, ["--t" as string]: `${900 + ((i * 53) % 900)}ms` }} />)}</span>
       <div ref={ref} className="flacon mx-auto w-full max-w-[260px] cursor-pointer">
         <svg viewBox="0 0 200 320" role="img" aria-label={`${label}, 50 ml flacon`} className="block h-auto w-full">
