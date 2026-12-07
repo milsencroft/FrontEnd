@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { NavProgress } from "@/components/NavProgress";
 import { Splash } from "@/components/Splash";
 import { SiteReady } from "@/components/SiteReady";
+import { SpatialStage } from "@/components/SpatialStage";
 import { AmbientSound } from "@/components/AmbientSound";
 import { ConfirmHost } from "@/components/ui/Confirm";
 import { FieldNotice } from "@/components/ui/FieldNotice";
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       {env.supabaseUrl && <link rel="preconnect" href={env.supabaseUrl} crossOrigin="" />}
       <link rel="stylesheet" href={FONTS} />
-    </head><body><Splash /><SiteReady /><ProductTransition /><ConfirmHost /><AmbientSound /><FieldNotice /><NavProgress /><ScrollEffects /><Motion /><Cursor /><ScrollVideo />
+    </head><body><Splash /><SiteReady /><ProductTransition /><ConfirmHost /><AmbientSound /><SpatialStage /><FieldNotice /><NavProgress /><ScrollEffects /><Motion /><Cursor /><ScrollVideo />
       <SessionProvider><CartProvider><Header /><main>{children}</main><Footer /></CartProvider></SessionProvider>
     </body></html>
   );
