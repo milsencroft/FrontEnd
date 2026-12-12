@@ -19,7 +19,7 @@ export function HudRail() {
     draw(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { removeEventListener("scroll", on); removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
   }, [path]);
-  if (path.startsWith("/admin") || path.startsWith("/auth")) return null;
+  if (path === "/" || path.startsWith("/admin") || path.startsWith("/auth")) return null;
   return (
     <div ref={box} aria-hidden className="hud">
       <span>SCROLL</span>

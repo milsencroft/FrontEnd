@@ -516,3 +516,30 @@ header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
 .orbit-name { margin: 0; text-align: center; font-family: var(--font-serif); font-size: 12px; line-height: 1.15; color: rgb(var(--c-charcoal)); }
 @media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
 @media print { .hud { display: none !important; } }
+
+/* Thresholds: the pinned home film. Doors, rain, mist, light. Colours come from the brand tokens only. */
+.th-floor { background: linear-gradient(to bottom, rgb(var(--c-stone) / 0), rgb(var(--c-stone) / .28)); }
+.th-beam { background: linear-gradient(115deg, transparent 38%, rgb(var(--c-white) / .75) 48%, rgb(var(--c-brass) / .10) 54%, transparent 64%); transform: rotate(-4deg); animation: thBeam 14s ease-in-out infinite alternate; }
+.th-dust { background-image: radial-gradient(rgb(var(--c-brass) / .35) 1px, transparent 1.5px), radial-gradient(rgb(var(--c-brass) / .25) 1px, transparent 1.5px); background-size: 90px 120px, 140px 170px; background-position: 0 0, 40px 60px; mask-image: linear-gradient(115deg, transparent 30%, #000 48%, transparent 66%); animation: thDust 40s linear infinite; }
+.th-parallax { translate: calc(var(--px, 0) * var(--d, 1) * -9px) calc(var(--py, 0) * var(--d, 1) * -4px); transition: translate .5s cubic-bezier(.2,.7,.2,1); }
+.th-rain { background-image: repeating-linear-gradient(104deg, transparent 0 14px, rgb(var(--c-ivory) / .22) 14px 15px, transparent 15px 41px), repeating-linear-gradient(104deg, transparent 0 27px, rgb(var(--c-ivory) / .14) 27px 28px, transparent 28px 63px); background-size: 120px 100%, 200px 100%; animation: thRain .9s linear infinite; mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 80%, transparent); opacity: .85; }
+.th-mist { background: radial-gradient(60% 100% at 30% 60%, rgb(var(--c-ivory) / .22), transparent 70%), radial-gradient(55% 90% at 75% 50%, rgb(var(--c-ivory) / .18), transparent 70%); filter: blur(10px); animation: thMist 26s ease-in-out infinite alternate; }
+.th-mist-b { opacity: .7; animation-duration: 38s; animation-direction: alternate-reverse; }
+.th-sun { background: radial-gradient(circle, rgb(var(--c-ivory) / .95) 0 38%, rgb(var(--c-ivory) / .25) 40%, transparent 70%); animation: thSun 12s ease-in-out infinite alternate; }
+.th-stars { background-image: radial-gradient(rgb(var(--c-ivory) / .8) 1px, transparent 1.6px), radial-gradient(rgb(var(--c-brass) / .7) 1px, transparent 1.6px); background-size: 130px 110px, 210px 190px; background-position: 10px 20px, 70px 90px; animation: thTwinkle 6s ease-in-out infinite alternate; mask-image: radial-gradient(80% 80% at 50% 40%, #000, transparent); }
+.th-frame { background: none; border: 8px solid rgb(var(--c-stone)); box-shadow: 0 0 0 1px rgb(var(--c-brass) / .55), inset 0 0 0 1px rgb(var(--c-brass) / .4), 0 30px 80px rgb(var(--c-charcoal) / .45); }
+.th-glow { background: radial-gradient(closest-side, rgb(var(--c-white) / .22), transparent); filter: blur(24px); }
+.th-leaf { position: relative; width: 50%; height: 100%; background: linear-gradient(90deg, rgb(var(--c-ivory)), rgb(var(--c-white)) 55%, rgb(var(--c-ivory))); box-shadow: inset 0 0 0 1px rgb(var(--c-brass) / .5), inset 0 0 40px rgb(var(--c-stone) / .45); backface-visibility: hidden; }
+.th-leaf::before, .th-leaf::after { content: ""; position: absolute; left: 14%; right: 14%; border: 1px solid rgb(var(--c-charcoal) / .16); box-shadow: inset 0 0 18px rgb(var(--c-charcoal) / .08); }
+.th-leaf::before { top: 7%; height: 40%; } .th-leaf::after { top: 53%; height: 40%; }
+.th-leaf-l { transform-origin: 0 50%; } .th-leaf-r { transform-origin: 100% 50%; }
+.th-knob { position: absolute; top: 46%; width: 3px; height: 9%; background: rgb(var(--c-brass)); border-radius: 2px; } .th-leaf-l .th-knob { right: 6%; } .th-leaf-r .th-knob { left: 6%; }
+.th-cue { transform-origin: top; animation: thCue 2.2s ease-in-out infinite; }
+@keyframes thBeam { to { transform: rotate(-4deg) translateX(8%); } }
+@keyframes thDust { to { background-position: 90px 240px, 180px 400px; } }
+@keyframes thRain { to { background-position: -40px 100%, -70px 100%; } }
+@keyframes thMist { to { transform: translateX(7%); } }
+@keyframes thSun { to { transform: translate(-50%, -14px) scale(1.05); } }
+@keyframes thTwinkle { to { opacity: .55; } }
+@keyframes thCue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .th-beam, .th-dust, .th-rain, .th-mist, .th-sun, .th-stars, .th-cue { animation: none; } .th-parallax { translate: none; } }
