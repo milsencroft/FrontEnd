@@ -10,8 +10,8 @@ import { notesList, useShop, type ShopRow } from "@/lib/useShop";
 import { useLaunch } from "@/lib/useLaunch";
 
 const PLACES = [
-  { region: "Keralam", name: "Pulari", line: "The first monsoon rain of Keralam: wet earth, green leaves, warm air turning cool.", cls: "region-keralam sku-pulari", bg: "bg-kerala", tone: "sage" as const },
-  { region: "Japan", name: "Reimei", line: "Dawn mist over the tea gardens of Kyoto: stillness, cold leaves, the first light.", cls: "region-japan sku-reimei", bg: "bg-japan", tone: "bronze" as const },
+  { region: "Keralam", name: "Pulari", line: "Inspired by the first monsoon rain of Keralam.", cls: "region-keralam sku-pulari", bg: "bg-kerala", tone: "sage" as const },
+  { region: "Japan", name: "Reimei", line: "Inspired by the dawn mist over Kyoto tea gardens.", cls: "region-japan sku-reimei", bg: "bg-japan", tone: "bronze" as const },
 ];
 
 /** Two places, each in its own colour. Everything shown (notes, prices, photos) comes from the catalogue; nothing is written in here. */
@@ -33,7 +33,7 @@ export function Places() {
             <div className={`wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-center ${i % 2 ? "" : ""}`}>
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
                 <p className="font-serif text-xl text-ivory/75">{p.region}</p>
-                <h3 className="mt-2 text-5xl sm:text-6xl">{p.name}</h3>
+                <h3 className="mt-2 text-5xl sm:text-6xl">{row?.product_name ?? launch?.product_name ?? `${p.name} Fresh`}</h3>
                 <p className="mt-5 max-w-sm text-ivory/85">{p.line}</p>
                 {price && <p className="mt-5 text-sm text-ivory/80">{row?.size_ml ?? launch?.size_ml ?? 50} ml · {price}</p>}
                 {layers && <div className="mt-8 max-w-sm"><DryDown layers={layers} /></div>}

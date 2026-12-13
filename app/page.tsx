@@ -26,8 +26,8 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-12">
           <h2 id="begins-h" className="text-3xl sm:text-5xl lg:col-span-6">Every fragrance begins somewhere.</h2>
           <div className="grid max-w-md gap-5 text-charcoal/85 lg:col-span-4 lg:col-start-9">
-            <p>Milsen &amp; Croft makes fragrances from places. We look at the character and atmosphere of a place and give it a fragrance.</p>
-            <p>Our first two are Pulari, from Keralam, and Reimei, from Japan.</p>
+            <p>Milsen &amp; Croft is an independent fragrance house based in Keralam. We explore the character, atmosphere and identity of extraordinary places, and give each one a fragrance.</p>
+            <p>Our first collection pairs two places: Keralam and Japan. Pulari is from Keralam. Reimei is from Japan.</p>
           </div>
         </div>
       </section>
@@ -35,7 +35,7 @@ export default function Home() {
       <section aria-labelledby="begins-place" className="wrap py-24 sm:py-36">
         <h2 id="begins-place" className="max-w-4xl font-serif text-4xl leading-[1.08] sm:text-6xl">It begins with a place.</h2>
         <div className="mt-10 grid max-w-md gap-5 text-charcoal/85 lg:ml-[50%]">
-          <p>Pulari is the first monsoon rain of Keralam. Reimei is the dawn mist over the tea gardens of Kyoto.</p>
+          <p>Pulari is the first monsoon rain of Keralam. Reimei is the dawn mist over the tea gardens of Kyoto. Each fragrance starts with a place, not a formula.</p>
           <p>Fresh means the freshness of a real place, not detergent, soap or laundry.</p>
           <Link href="/philosophy" className="mt-2 inline-flex min-h-[48px] items-center border-b border-charcoal/60 pb-1 text-xs font-medium uppercase tracking-[0.22em] hover:border-charcoal">Our philosophy</Link>
         </div>

@@ -10,6 +10,7 @@ export function Closing() {
       <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-6">
           <h2 id="close" className="text-3xl sm:text-5xl">Milsen &amp; Croft is a fragrance house in Keralam.</h2>
+          <p className="mt-5 max-w-md text-ivory/85">Each release begins with a place and is made in a limited run.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <ShopLink className="btn-light" fallback={<Link href="/society" className="btn-light">Join the Society</Link>}>Shop the collection</ShopLink>
             <Link href="/contact" className="inline-flex min-h-[48px] items-center border-b border-ivory/70 pb-1 text-xs font-medium uppercase tracking-[0.22em] hover:border-ivory">Contact</Link>

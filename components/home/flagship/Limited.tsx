@@ -13,7 +13,7 @@ export function Limited() {
       <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 id="small-numbers" className="text-3xl sm:text-5xl">Made in small numbers.</h2>
-          <p className="mt-6 max-w-md text-charcoal/80">Every release is a limited run. A launch opens one pool of places, one place for each customer, and closes when the pool is allocated.</p>
+          <p className="mt-6 max-w-md text-charcoal/80">Every launch has one combined pool of 100 places, and one place for each customer. When the pool is allocated, the launch closes.</p>
           {live && <Link href="/launch" className="btn mt-8">{state!.status === "preorder_active" && !full ? "Reserve your place" : "View the launch"}</Link>}
         </div>
         {live && state && <div className="lg:col-span-6 lg:col-start-7"><p className="mb-3 font-serif text-xl">{state.name}</p><Batch capacity={state.capacity} allocated={state.allocated} held={state.held} /></div>}
