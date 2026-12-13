@@ -4,17 +4,13 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_NAME, TAGLINE } from "@/lib/site";
-import { PlaceHero } from "@/components/PlaceHero";
-import { LaunchBand } from "@/components/LaunchBand";
+import { Hero } from "@/components/home/flagship/Hero";
+import { Places } from "@/components/home/flagship/Places";
+import { Limited } from "@/components/home/flagship/Limited";
+import { Circles } from "@/components/home/flagship/Circles";
+import { Stories } from "@/components/home/flagship/Stories";
+import { Closing } from "@/components/home/flagship/Closing";
 import Link from "next/link";
-import { Split } from "@/components/Split";
-import { Marquee } from "@/components/Marquee";
-import { Chapters } from "@/components/home/Chapters";
-import { Lantern } from "@/components/home/Lantern";
-import { PlaceTide } from "@/components/home/PlaceTide";
-import { Journey } from "@/components/home/Journey";
-import { WordReveal } from "@/components/home/WordReveal";
-import { SocietyTrack } from "@/components/home/SocietyTrack";
 
 export const metadata: Metadata = pageMetadata({
   title: `${SITE_NAME} | ${TAGLINE}`, absoluteTitle: true, path: "/",
@@ -25,20 +21,29 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[organizationLd(), websiteLd()]} />
-      <PlaceHero />
-      <WordReveal text="Two places. Two fragrances. Made in small numbers." />
-      <Marquee items={["Keralam", "Japan", "Pulari", "Reimei", "Monsoon", "Dawn mist"]} />
-      <Journey />
-      <PlaceTide />
-      <Lantern />
-      <Chapters />
-      <LaunchBand />
-      <SocietyTrack />
-      <section className="dark-surface relative isolate overflow-hidden text-ivory"><div aria-hidden className="absolute inset-0 -z-[1] tone-kerala" /><div aria-hidden className="grain" /><div className="wrap py-24 text-center sm:py-32"><span aria-hidden className="mx-auto mb-8 block h-px w-16 bg-bronze" />
-        <Split className="mx-auto max-w-3xl text-4xl sm:text-6xl" text="Milsen & Croft is a fragrance house in Keralam." />
-        <p className="mx-auto mt-6 text-lg text-ivory/80">Each release begins with a place and is made in a limited run.</p>
-        <ShopLink className="btn-light mt-10" fallback={<Link href="/society" className="btn-light mt-10">Join the Society</Link>}>Shop the collection</ShopLink>
-      </div></section>
+      <Hero />
+      <section id="begins" aria-labelledby="begins-h" className="wrap scroll-mt-20 py-20 sm:py-32">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <h2 id="begins-h" className="text-3xl sm:text-5xl lg:col-span-6">Every fragrance begins somewhere.</h2>
+          <div className="grid max-w-md gap-5 text-charcoal/85 lg:col-span-4 lg:col-start-9">
+            <p>Milsen &amp; Croft makes fragrances from places. We look at the character and atmosphere of a place and give it a fragrance.</p>
+            <p>Our first two are Pulari, from Keralam, and Reimei, from Japan.</p>
+          </div>
+        </div>
+      </section>
+      <Places />
+      <section aria-labelledby="begins-place" className="wrap py-24 sm:py-36">
+        <h2 id="begins-place" className="max-w-4xl font-serif text-4xl leading-[1.08] sm:text-6xl">It begins with a place.</h2>
+        <div className="mt-10 grid max-w-md gap-5 text-charcoal/85 lg:ml-[50%]">
+          <p>Pulari is the first monsoon rain of Keralam. Reimei is the dawn mist over the tea gardens of Kyoto.</p>
+          <p>Fresh means the freshness of a real place, not detergent, soap or laundry.</p>
+          <Link href="/philosophy" className="mt-2 inline-flex min-h-[48px] items-center border-b border-charcoal/60 pb-1 text-xs font-medium uppercase tracking-[0.22em] hover:border-charcoal">Our philosophy</Link>
+        </div>
+      </section>
+      <Limited />
+      <Circles />
+      <Stories />
+      <Closing />
     </>
   );
 }
