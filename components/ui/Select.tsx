@@ -1,6 +1,7 @@
 "use client";
 import { Children, Fragment, isValidElement, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
+import { Float } from "./Float";
 
 interface Opt { value: string; label: string; disabled?: boolean }
 
@@ -51,8 +52,9 @@ export function Select({ id, className = "", value, disabled, onChange, children
     if (!open) return;
     const away = (e: Event) => { if (!list.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false); };
     const close = () => setOpen(false);
-    document.addEventListener("pointerdown", away, true); window.addEventListener("resize", close); window.addEventListener("scroll", close, true);
-    return () => { document.removeEventListener("pointerdown", away, true); window.removeEventListener("resize", close); window.removeEventListener("scroll", close, true); };
+    const onScroll = (e: Event) => { if (!list.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", away, true); window.addEventListener("resize", close); window.addEventListener("scroll", onScroll, true);
+    return () => { document.removeEventListener("pointerdown", away, true); window.removeEventListener("resize", close); window.removeEventListener("scroll", onScroll, true); };
   }, [open]);
   useEffect(() => { if (open) list.current?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: "nearest" }); }, [open, active]);
 
@@ -74,13 +76,13 @@ export function Select({ id, className = "", value, disabled, onChange, children
         <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" className={`shrink-0 transition-transform ${open ? "rotate-180" : ""}`}><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
       </button>
       {open && box && (
-        <ul ref={list} id={`${uid}-list`} role="listbox" className="cs-list"
+        <Float anchor={btn}><ul ref={list} id={`${uid}-list`} role="listbox" className="cs-list"
           style={{ left: box.left, minWidth: box.width, ...(box.up ? { bottom: window.innerHeight - box.top + 4 } : { top: box.top + 4 }) }}>
           {opts.map((o, i) => (
             <li key={o.value + i} role="option" aria-selected={i === cur} aria-disabled={o.disabled} data-active={i === active}
               onPointerEnter={() => setActive(i)} onClick={() => pick(i)} className="cs-opt">{o.label}</li>
           ))}
-        </ul>
+        </ul></Float>
       )}
     </>
   );

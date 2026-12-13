@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
+import { Float } from "./Float";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -50,7 +51,7 @@ export function DateInput({ id, className = "", type = "date", value = "", disab
         <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" className="shrink-0"><rect x="1.5" y="2.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" /><path d="M1.5 5.5h11M4.5 1v3M9.5 1v3" stroke="currentColor" fill="none" /></svg>
       </button>
       {open && box && (
-        <div ref={pop} role="dialog" aria-label="Choose date" className="cs-cal" style={{ left: box.left, top: box.top }}>
+        <Float anchor={btn}><div ref={pop} role="dialog" aria-label="Choose date" className="cs-cal" style={{ left: box.left, top: box.top }}>
           <div className="flex items-center justify-between gap-2">
             <button type="button" className={step} aria-label="Previous month" onClick={() => nav(-1)}>‹</button>
             <p className="font-serif text-lg">{MONTHS[view.m]} {view.y}</p>
@@ -78,7 +79,7 @@ export function DateInput({ id, className = "", type = "date", value = "", disab
             <button type="button" className="min-h-[36px] px-2 text-sm underline underline-offset-4" onClick={() => { onChange?.({ target: { value: "" } }); setOpen(false); }}>Clear</button>
             <button type="button" className="min-h-[36px] px-2 text-sm underline underline-offset-4" onClick={() => withTime ? setOpen(false) : (emit(today.getFullYear(), today.getMonth(), today.getDate()), setOpen(false))}>{withTime ? "Done" : "Today"}</button>
           </div>
-        </div>
+        </div></Float>
       )}
     </>
   );
