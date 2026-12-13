@@ -4,14 +4,16 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_NAME, TAGLINE } from "@/lib/site";
-import { Thresholds } from "@/components/home/Thresholds";
+import { PlaceHero } from "@/components/PlaceHero";
 import { LaunchBand } from "@/components/LaunchBand";
 import Link from "next/link";
 import { Split } from "@/components/Split";
 import { Marquee } from "@/components/Marquee";
 import { Chapters } from "@/components/home/Chapters";
 import { Lantern } from "@/components/home/Lantern";
+import { PlaceTide } from "@/components/home/PlaceTide";
 import { Journey } from "@/components/home/Journey";
+import { WordReveal } from "@/components/home/WordReveal";
 import { SocietyTrack } from "@/components/home/SocietyTrack";
 
 export const metadata: Metadata = pageMetadata({
@@ -23,9 +25,11 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[organizationLd(), websiteLd()]} />
-      <Thresholds />
+      <PlaceHero />
+      <WordReveal text="Two places. Two fragrances. Made in small numbers." />
       <Marquee items={["Keralam", "Japan", "Pulari", "Reimei", "Monsoon", "Dawn mist"]} />
       <Journey />
+      <PlaceTide />
       <Lantern />
       <Chapters />
       <LaunchBand />

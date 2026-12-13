@@ -13,6 +13,7 @@ import { skuTheme, themeOf } from "@/lib/skuTheme";
 import { Photo } from "@/components/ProductImage";
 import { imagesOf } from "@/lib/media";
 import { PageHero } from "@/components/PageHero";
+import { Batch } from "@/components/launch/Batch";
 
 interface State { code: string; name: string; status: string; capacity: number; allocated: number; held: number; remaining: number }
 interface Item { sku: string; product_name: string; family: string; region_name: string; story: string | null; size_ml: number; launch_price_paise: number; regular_price_paise: number; in_stock: boolean; images?: unknown }
@@ -66,11 +67,8 @@ export default function LaunchPage() {
     <>
     <PageHero title={st.name} lede="Pre-order launch" slot="launch.hero" tone="japan" tall />
     <section className="wrap py-16 cq">
-      <div className="mt-8 border-y border-stone/60 py-6" aria-live="polite">
-        <p className="font-serif text-3xl">{st.allocated} / {st.capacity} allocated, {st.remaining} remaining</p>
-        {st.held > 0 && <p className="mt-1 text-sm text-charcoal/70">{st.held} {st.held > 1 ? "places are" : "place is"} temporarily held by customers mid-payment and may become available.</p>}
-        <div className="mt-4 h-2 bg-stone/40" role="progressbar" aria-valuemin={0} aria-valuemax={st.capacity} aria-valuenow={st.allocated}><div className="h-2 bg-sage" style={{ width: `${Math.min(100, (st.allocated / st.capacity) * 100)}%` }} /></div>
-      </div>
+      <Batch capacity={st.capacity} allocated={st.allocated} held={st.held} />
+      {st.held > 0 && <p className="mt-3 text-sm text-charcoal/70">{st.held} {st.held > 1 ? "places are" : "place is"} held by customers who are paying now. They may open up again.</p>}
       {(full || st.status === "closed") && <p className="mt-8 text-2xl font-serif">Fully Allocated</p>}
       {!open && !full && st.status !== "closed" && <p className="mt-8 text-charcoal/70">{STATUS_TEXT[st.status] ?? "This launch is not open right now."}</p>}
       {err && <p role="alert" className="mt-6 text-danger">{err}</p>}
@@ -79,11 +77,13 @@ export default function LaunchPage() {
       {open && !full && !pick && (
         <div className="cq-grid mt-10 grid grid-cols-1 gap-6">
           {items.map((i) => (
-            <article key={i.sku} className={`surface sku-card p-6 ${skuTheme(i.sku.replace(/-\d+ML$/i, ""))}`}>
+            <article key={i.sku} className={`overflow-hidden border border-stone/70 bg-white ${skuTheme(i.sku.replace(/-\d+ML$/i, ""))}`}>
+              <div aria-hidden className="h-2" style={{ background: "rgb(var(--s-wash))" }} />
+              <div className="p-6">
               {imagesOf(i.images)[0]
                 ? <div className="mb-4 aspect-[4/5] overflow-hidden rounded-2xl bg-stone/20"><Photo image={imagesOf(i.images)[0]} /></div>
                 : <Flacon tone={i.region_name === "Japan" ? "bronze" : "sage"} label={i.product_name.split(" ")[0]} className="mb-4" />}
-              <p className="sku-label text-sm">{i.region_name}</p>
+              <p className="flex items-center gap-2 text-sm text-charcoal/75"><i aria-hidden className="block size-2.5 rounded-full" style={{ background: "rgb(var(--s-wash))" }} />{i.region_name}</p>
               <h2 className="mt-1 text-3xl">{i.product_name}</h2>
               <p className="text-sm text-charcoal/70">{i.family} · {i.size_ml} ml</p>
               {i.story && <p className="mt-3 text-sm">{i.story}</p>}
@@ -91,6 +91,7 @@ export default function LaunchPage() {
               <div className="hinge-safe mt-4">
                 {!session ? <button className="btn" onClick={() => signInWithGoogle()}>Sign in to reserve</button>
                   : <button className="btn" disabled={busy || !i.in_stock} onClick={() => reserve(i.sku)}>{i.in_stock ? "Reserve my place" : "Out of stock"}</button>}
+              </div>
               </div>
             </article>
           ))}
