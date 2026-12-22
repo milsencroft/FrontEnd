@@ -5,6 +5,7 @@ import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_NAME, TAGLINE } from "@/lib/site";
 import { Hero } from "@/components/home/flagship/Hero";
+import { JapanPanel } from "@/components/home/flagship/JapanPanel";
 import { Places } from "@/components/home/flagship/Places";
 import { Limited } from "@/components/home/flagship/Limited";
 import { Circles } from "@/components/home/flagship/Circles";
@@ -22,6 +23,7 @@ export default function Home() {
     <>
       <JsonLd data={[organizationLd(), websiteLd()]} />
       <Hero />
+      <JapanPanel />
       <section id="begins" aria-labelledby="begins-h" className="wrap scroll-mt-20 py-20 sm:py-32">
         <div className="grid gap-10 lg:grid-cols-12">
           <h2 id="begins-h" className="text-3xl sm:text-5xl lg:col-span-6">Every fragrance begins somewhere.</h2>

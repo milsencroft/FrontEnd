@@ -516,3 +516,15 @@ header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
 .orbit-name { margin: 0; text-align: center; font-family: var(--font-serif); font-size: 12px; line-height: 1.15; color: rgb(var(--c-charcoal)); }
 @media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
 @media print { .hud { display: none !important; } }
+
+/* Home hero. The scrim keeps type readable over any picture; the scene is a stand-in used only while the home.hero slot is empty. */
+.hero-scrim { background: linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 24%), linear-gradient(to top, rgb(0 0 0 / .62), transparent 46%), linear-gradient(to right, rgb(0 0 0 / .38), transparent 62%); }
+.wrap-wide { margin-inline: auto; width: 100%; max-width: 1680px; padding-inline: 1.25rem; }
+@media (min-width: 640px) { .wrap-wide { padding-inline: 2.5rem; } }
+@media (min-width: 1024px) { .wrap-wide { padding-inline: 4rem; } }
+.hero-focal { object-position: var(--fm, 50% 50%); }
+@media (min-width: 768px) { .hero-focal { object-position: var(--fx, 50% 50%); } }
+.hero-scroll-line { position: relative; display: block; width: 1px; height: 44px; overflow: hidden; background: rgb(var(--c-ivory) / .3); }
+.hero-scroll-line::after { content: ""; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: rgb(var(--c-bronze)); animation: scroll-drop 2.6s ease-in-out infinite; }
+@keyframes scroll-drop { 0% { top: -45%; } 70%, 100% { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll-line::after { animation: none; } }
