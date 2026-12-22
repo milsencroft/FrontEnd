@@ -56,9 +56,9 @@ export function Places() {
   );
 }
 
-/** The catalogue photograph when there is one and it loads; otherwise the drawn bottle, so an empty or broken frame is never shown. */
-function PlaceBottle({ pic, tone, name }: { pic?: ProductImage; tone: "sage" | "bronze"; name: string }) {
+/** The real catalogue photograph when there is one and it loads; otherwise nothing, so the place photograph behind shows through. */
+function PlaceBottle({ pic }: { pic?: ProductImage; tone?: string; name?: string }) {
   const [failed, setFailed] = useState(false);
   if (pic && !failed) return <div className="mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-ivory/10"><Photo image={pic} onFail={() => setFailed(true)} /></div>;
-  return <Flacon tone={tone} label={name} className="mx-auto" />;
+  return null;
 }

@@ -55,5 +55,6 @@ Rejected after viewing: Midhun P (too bright and saturated), Abin PP, Abhinav, M
 | Edits | Tonal grade toward indigo shadows, reduced saturation; mobile is a 2:3 crop of the same master |
 | Outputs | public/places/japan-{d,m}-{w}, AVIF and WebP, loaded lazily below the hero |
 
-## Bottle designs (Phase B)
-Owner supplied two supplier catalogue renders (Glass Planet Pvt. Ltd., with the supplier's banner) as shape references only: a straight-sided jar with a flanged glass stopper for Keralam (Pulari) and a flat rounded flask with a cork for Japan (Reimei). The supplier images are NOT used on the site. The site draws its own vector bottles in components/Flacon.tsx from those silhouettes. These are design renders, not product photographs; real photographs of the filled bottles replace them when available (catalogue photos already take priority automatically).
+## Product bottle photographs (Phase B)
+The drawn vector bottles were removed on the owner's instruction: the site shows real photographs only. The two supplier catalogue renders supplied (Glass Planet Pvt. Ltd., banner and blue studio background) are shape references and are NOT used on the site. Stock photographs of perfume bottles were reviewed and rejected: they show other brands' bottles (for example Givenchy, Zara) and would misrepresent Pulari and Reimei.
+Until the owner supplies photographs of the filled Pulari and Reimei bottles (upload them in the admin media library; catalogue photos take priority automatically), product slots show the place photograph (Keralam or Japan) and the home place sections show the place photograph behind the text.
