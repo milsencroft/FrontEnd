@@ -37,3 +37,9 @@ Candidates and licences are in `docs/PHOTO-CREDITS.md`.
 2. Composition reviewed against this brief.
 3. Performance measured and recorded here.
 4. Approved by the owner before any merge or deploy.
+
+
+## Status (Phase A)
+- Installed: Hardik Monga, Kerala morning mist (see PHOTO-CREDITS.md). Same graded master for desktop and mobile.
+- Measured locally (production build, headless Chromium, mocked backend): hero-d-1920.avif 139 KB, hero-m-960.avif 83 KB, hero-d-2560.avif 232 KB. LCP 384-676 ms desktop, 240-340 ms mobile on localhost; this is not a field measurement and must be repeated on the deployed site.
+- Awaiting owner approval before any merge or deploy.

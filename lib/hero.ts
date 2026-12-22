@@ -14,4 +14,9 @@
 export interface HeroSet { widths: number[]; width: number; height: number; focal: string }
 export interface HeroImage { base: string; desktop: HeroSet; mobile: HeroSet; credit: string }
 
-export const HERO: HeroImage | null = null;
+export const HERO: HeroImage | null = {
+  base: "/hero",
+  desktop: { widths: [1280, 1920, 2560], width: 2560, height: 1707, focal: "62% 50%" },
+  mobile: { widths: [640, 960, 1280], width: 1280, height: 1920, focal: "50% 50%" },
+  credit: "Hardik Monga, Unsplash (Unsplash Licence); graded for the house",
+};

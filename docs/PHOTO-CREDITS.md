@@ -25,3 +25,19 @@ Licences were read on 2026-12-22 from the pages linked below. This is a record o
 2. Add its row here (author, page URL, file URL, licence) first.
 3. `node scripts/make-hero-images.mjs <landscape-original> <portrait-original>` writes AVIF and WebP into `public/hero/`.
 4. Set `HERO` in `lib/hero.ts` (focal points, sizes, credit).
+
+
+## Selected for the Phase A hero (installed)
+
+| Field | Value |
+|---|---|
+| Photograph | "Kerala Countryside in the Morning" (Unsplash id GfFsbhNOW5c) |
+| Author | Hardik Monga |
+| Source page | https://unsplash.com/photos/GfFsbhNOW5c |
+| Original file | https://images.unsplash.com/photo-1679934409073-838c884261fb (6000x4000 original; 4000x2667 used as the master) |
+| Licence | Unsplash Licence: free commercial use, no attribution required (credit kept here regardless) |
+| Location | Titled and tagged Kerala by the author; the exact village is not stated |
+| Edits | Tonal grade only (deeper midtones, reduced saturation, cooler cast). Mobile file is a 2:3 crop of the same graded master, so weather and grade match. No retouching, no added elements |
+| Outputs | public/hero/hero-d-{1280,1920,2560} and hero-m-{640,960,1280}, AVIF and WebP |
+
+Rejected after viewing: Midhun P (too bright and saturated), Abin PP, Abhinav, Manoj Baishya (pale or bright), Sreenivas "Rain" (mood is right but location is only "India", not verified as Kerala), CARTIST SARVAM (download corrupt, not reviewed).
