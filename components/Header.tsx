@@ -74,7 +74,7 @@ export function Header() {
   return (
     <>
       <header onFocusCapture={() => setHide(false)} className={`spatial-bar sticky top-0 z-30 transition-transform duration-300 ${hide && !open ? "-translate-y-[140%]" : ""}`}>
-        <div ref={bar} className="wrap grid h-14 sm:h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
+        <div ref={bar} className="wrap-wide grid h-14 sm:h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
           <div className="flex min-w-0 items-center justify-start gap-6">
             <button ref={opener} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="site-menu" className={`${link} gap-3 ${compact ? "" : "xl:hidden"}`}>
               <span aria-hidden className="flex w-5 flex-col gap-[5px]"><i className="block h-px bg-current" /><i className="block h-px w-3/4 bg-current" /></span>Menu

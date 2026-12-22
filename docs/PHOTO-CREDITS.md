@@ -1,0 +1,24 @@
+# Photography ledger
+
+Every photograph on the site is listed here with its source and licence **before** it is used.
+Status "candidate" means the licence was read on the source page but the file has not been downloaded or used.
+Licences were read on 2026-12-22 from the pages linked below. This is a record of what the pages state, not legal advice.
+
+| # | Status | Subject | Author | Source page | Original file | Licence | Notes |
+|---|--------|---------|--------|-------------|---------------|---------|-------|
+| 1 | candidate | Stream across green fields, forested hill under low cloud, Thonikkadavu, Kozhikode, Kerala (2024-08-23). Landscape, 4032 x 3024. | Midhun P (https://wordpress.org/photos/author/midhun0928/) | https://wordpress.org/photos/photo/1456696531/ | https://pd.w.org/2024/07/145669653148d1b15.36565765.jpeg | CC0 (https://wordpress.org/photos/license/): any use, no attribution or payment; may not be claimed as one's own work | Clearest licence of the set. Not yet viewed full size: confirm grade and focal point. |
+| 2 | candidate | Chembra Peak, Meppadi, Wayanad, Kerala; mist, forest, tea road (2024-02-28). Orientation and size not stated on the page. | Abin PP (https://unsplash.com/@abin_pp) | https://unsplash.com/photos/a-car-driving-down-a-road-surrounded-by-lush-green-bushes-piYsVv5lMBU | https://images.unsplash.com/photo-1709105134096-7f0ebf30a3b5 | Unsplash License (https://unsplash.com/license): free commercial use, attribution not required; cannot be used to build a competing image service | A vehicle is in the frame; check it suits the brand or crop it out. |
+| 3 | candidate | Waterfall through lush forest, Kerala (2026-01-01). Orientation and size not stated on the page. | CARTIST SARVAM (https://unsplash.com/@cartist_sarvam) | https://unsplash.com/photos/waterfall-cascading-through-lush-green-forest-foliage-h_LFiX7CVqk | https://images.unsplash.com/photo-1767273133599-43e84ce85241 | Unsplash License | Possible portrait crop; confirm orientation. |
+
+## Not yet found
+
+- A dedicated portrait photograph for mobile that is verified licensed (candidate 3 may serve; unconfirmed).
+- Reimei / Japan photography (Phase B).
+- Product photography of the actual bottles (must come from you).
+
+## Process for adding a photograph
+
+1. Download the original from the source page, not a thumbnail.
+2. Add its row here (author, page URL, file URL, licence) first.
+3. `node scripts/make-hero-images.mjs <landscape-original> <portrait-original>` writes AVIF and WebP into `public/hero/`.
+4. Set `HERO` in `lib/hero.ts` (focal points, sizes, credit).
