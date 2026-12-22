@@ -55,6 +55,6 @@ Rejected after viewing: Midhun P (too bright and saturated), Abin PP, Abhinav, M
 | Edits | Tonal grade toward indigo shadows, reduced saturation; mobile is a 2:3 crop of the same master |
 | Outputs | public/places/japan-{d,m}-{w}, AVIF and WebP, loaded lazily below the hero |
 
-## Product bottle photographs (Phase B)
-The drawn vector bottles were removed on the owner's instruction: the site shows real photographs only. The two supplier catalogue renders supplied (Glass Planet Pvt. Ltd., banner and blue studio background) are shape references and are NOT used on the site. Stock photographs of perfume bottles were reviewed and rejected: they show other brands' bottles (for example Givenchy, Zara) and would misrepresent Pulari and Reimei.
-Until the owner supplies photographs of the filled Pulari and Reimei bottles (upload them in the admin media library; catalogue photos take priority automatically), product slots show the place photograph (Keralam or Japan) and the home place sections show the place photograph behind the text.
+## Product bottle images (Phase B)
+The owner supplied two supplier catalogue renders (Glass Planet Pvt. Ltd., with the supplier banner) as SHAPE references only: a straight-sided jar with a flanged glass stopper for Keralam (Pulari) and a flat rounded flask with a cork for Japan (Reimei). Those supplier images are not used on the site.
+`public/products/{pulari,reimei}-{600,900,1200}.{avif,webp}` are path-traced 3D renders (Blender Cycles) modelled from those two silhouettes, on a slate podium in front of the place photographs credited above, with the Milsen & Croft label. They are renders, not camera photographs, and are used only where the catalogue has no real photograph; any photograph uploaded in the admin media library replaces them automatically. Replace them with real photography of the filled bottles when available. Stock perfume photographs were rejected because they show other brands' bottles.
