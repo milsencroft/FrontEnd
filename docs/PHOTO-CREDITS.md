@@ -41,3 +41,16 @@ Licences were read on 2026-12-22 from the pages linked below. This is a record o
 | Outputs | public/hero/hero-d-{1280,1920,2560} and hero-m-{640,960,1280}, AVIF and WebP |
 
 Rejected after viewing: Midhun P (too bright and saturated), Abin PP, Abhinav, Manoj Baishya (pale or bright), Sreenivas "Rain" (mood is right but location is only "India", not verified as Kerala), CARTIST SARVAM (download corrupt, not reviewed).
+
+## Selected for the Japan panel (installed)
+
+| Field | Value |
+|---|---|
+| Photograph | "Torii gate and stairs in Japan" (Unsplash id A5GmtHW3O9k), mossy stone stairs, lanterns and torii in a cedar forest |
+| Author | Samuel Berner |
+| Source page | https://unsplash.com/photos/torii-gate-and-stairs-in-japan-A5GmtHW3O9k |
+| Original file | https://images.unsplash.com/photo-1610338732118-09d3b6fd030c (6048x4024 original; 4000x2661 used as the master) |
+| Licence | Unsplash Licence: free commercial use, no attribution required (credit kept here regardless) |
+| Location | Japan (author-tagged); the shrine is not named. It is a shrine forest, not a Kyoto tea garden, so the page never claims it is one |
+| Edits | Tonal grade toward indigo shadows, reduced saturation; mobile is a 2:3 crop of the same master |
+| Outputs | public/places/japan-{d,m}-{w}, AVIF and WebP, loaded lazily below the hero |

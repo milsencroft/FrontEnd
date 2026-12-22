@@ -20,3 +20,11 @@ export const HERO: HeroImage | null = {
   mobile: { widths: [640, 960, 1280], width: 1280, height: 1920, focal: "50% 50%" },
   credit: "Hardik Monga, Unsplash (Unsplash Licence); graded for the house",
 };
+
+/** Reimei panel photograph, served from /public/places (see docs/PHOTO-CREDITS.md). */
+export const JAPAN: HeroImage = {
+  base: "/places",
+  desktop: { widths: [1280, 1920, 2560], width: 2560, height: 1703, focal: "50% 55%" },
+  mobile: { widths: [640, 960, 1280], width: 1280, height: 1920, focal: "50% 55%" },
+  credit: "Samuel Berner, Unsplash (Unsplash Licence); graded for the house",
+};
