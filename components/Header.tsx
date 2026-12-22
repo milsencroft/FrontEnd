@@ -74,7 +74,7 @@ export function Header() {
   return (
     <>
       <header onFocusCapture={() => setHide(false)} className={`spatial-bar sticky top-0 z-30 transition-transform duration-300 ${hide && !open ? "-translate-y-[140%]" : ""}`}>
-        <div ref={bar} className="wrap grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
+        <div ref={bar} className="wrap grid h-14 sm:h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
           <div className="flex min-w-0 items-center justify-start gap-6">
             <button ref={opener} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="site-menu" className={`${link} gap-3 ${compact ? "" : "xl:hidden"}`}>
               <span aria-hidden className="flex w-5 flex-col gap-[5px]"><i className="block h-px bg-current" /><i className="block h-px w-3/4 bg-current" /></span>Menu
@@ -82,7 +82,7 @@ export function Header() {
             <nav aria-label="Main" className={`hidden items-center gap-6 ${compact ? "" : "xl:flex xl:gap-8"}`}>{LEFT.filter(([h]) => shown(h)).map(([h, l]) => <Link key={h} className={link} href={h}>{l}</Link>)}</nav>
           </div>
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-3 font-serif text-2xl whitespace-nowrap" aria-label="Milsen & Croft, home">
-            <img src="/logo.png" alt="" width={40} height={40} className="h-10 w-10" /><span className="hidden sm:inline">Milsen &amp; Croft</span>
+            <img src="/logo.png" alt="" width={40} height={40} className="h-8 w-8 sm:h-10 sm:w-10" /><span className="hidden sm:inline">Milsen &amp; Croft</span>
           </Link>
           <div className="flex min-w-0 items-center justify-end gap-5 xl:gap-6">
             <nav aria-label="More" className={`hidden items-center gap-6 ${compact ? "" : "xl:flex xl:gap-8"}`}>{RIGHT.map(([h, l]) => <Link key={h} className={link} href={h}>{l}</Link>)}</nav>

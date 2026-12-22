@@ -516,3 +516,20 @@ header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
 .orbit-name { margin: 0; text-align: center; font-family: var(--font-serif); font-size: 12px; line-height: 1.15; color: rgb(var(--c-charcoal)); }
 @media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
 @media print { .hud { display: none !important; } }
+
+/* Home hero. The scrim keeps type readable over any picture; the scene is a stand-in used only while the home.hero slot is empty. */
+.hero-scrim { background: linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 24%), linear-gradient(to top, rgb(0 0 0 / .62), transparent 46%), linear-gradient(to right, rgb(0 0 0 / .38), transparent 62%); }
+.hero-scene { background:
+  radial-gradient(110% 70% at 80% 6%, rgb(var(--c-sage) / .34), transparent 58%),
+  radial-gradient(90% 60% at 4% 100%, rgb(0 0 0 / .7), transparent 70%),
+  linear-gradient(176deg, rgb(var(--c-kerala) / .86) 0%, rgb(var(--c-kerala)) 40%, rgb(8 14 10) 100%); }
+.hero-mist { position: absolute; left: -25%; width: 150%; border-radius: 50%; pointer-events: none; will-change: transform;
+  background: radial-gradient(closest-side, rgb(var(--c-sage) / .2), transparent); }
+.hero-mist-a { top: 14%; height: 52%; animation: mist-a 42s ease-in-out infinite alternate; }
+.hero-mist-b { top: 52%; height: 46%; opacity: .8; animation: mist-b 58s ease-in-out infinite alternate; }
+@keyframes mist-a { from { transform: translate3d(-6%, 0, 0); } to { transform: translate3d(8%, -4%, 0); } }
+@keyframes mist-b { from { transform: translate3d(7%, 0, 0); } to { transform: translate3d(-9%, 3%, 0); } }
+.hero-scroll-line { position: relative; display: block; width: 1px; height: 44px; overflow: hidden; background: rgb(var(--c-ivory) / .3); }
+.hero-scroll-line::after { content: ""; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: rgb(var(--c-bronze)); animation: scroll-drop 2.6s ease-in-out infinite; }
+@keyframes scroll-drop { 0% { top: -45%; } 70%, 100% { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-mist, .hero-scroll-line::after { animation: none; } }
