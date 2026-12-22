@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
+import type { ProductImage } from "@/lib/media";
 import { DryDown } from "@/components/DryDown";
 import { Flacon } from "@/components/Flacon";
 import { Photo } from "@/components/ProductImage";
@@ -8,6 +10,8 @@ import { rupees } from "@/lib/money";
 import { notePyramid } from "@/lib/skuTheme";
 import { notesList, useShop, type ShopRow } from "@/lib/useShop";
 import { useLaunch } from "@/lib/useLaunch";
+import { HeroPicture } from "@/components/home/flagship/HeroPicture";
+import { HERO, JAPAN } from "@/lib/hero";
 
 const PLACES = [
   { region: "Keralam", name: "Pulari", line: "Inspired by the first monsoon rain of Keralam.", cls: "region-keralam sku-pulari", bg: "bg-kerala", tone: "sage" as const },
@@ -29,7 +33,9 @@ export function Places() {
         const layers = row ? notePyramid(notesList(row.notes)) : null;
         const price = open && launch ? `${rupees(launch.launch_price_paise)} launch price` : row ? rupees(row.price_paise) : null;
         return (
-          <article key={p.name} className={`dark-surface ${p.cls} ${p.bg} relative text-ivory`}>
+          <article key={p.name} className={`dark-surface ${p.cls} ${p.bg} relative isolate overflow-hidden text-ivory`}>
+            <HeroPicture hero={i ? JAPAN : HERO!} file={i ? "japan" : "hero"} lazy className="place-drift" />
+            <div aria-hidden className="absolute inset-0 -z-[1] bg-black/70" />
             <div className={`wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-center ${i % 2 ? "" : ""}`}>
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
                 <p className="font-serif text-xl text-ivory/75">{p.region}</p>
@@ -39,10 +45,8 @@ export function Places() {
                 {layers && <div className="mt-8 max-w-sm"><DryDown layers={layers} /></div>}
                 <Link href={row ? `/shop/${row.product_code}` : open ? "/launch" : "/shop"} className="mt-8 inline-flex min-h-[48px] items-center border-b border-ivory/70 pb-1 text-xs font-medium uppercase tracking-[0.22em] hover:border-ivory">Discover {p.name}</Link>
               </div>
-              <div className={`lg:col-span-6 ${i % 2 ? "lg:order-1" : "lg:col-start-7"}`}>
-                {pic
-                  ? <div className="mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-ivory/10"><Photo image={pic} /></div>
-                  : <Flacon tone={p.tone} label={p.name} className="mx-auto max-w-sm" />}
+              <div className={`order-first lg:order-none lg:col-span-6 ${i % 2 ? "lg:order-1" : "lg:col-start-7"}`}>
+                <PlaceBottle pic={pic} tone={p.tone} name={p.name} />
               </div>
             </div>
           </article>
@@ -50,4 +54,11 @@ export function Places() {
       })}
     </section>
   );
+}
+
+/** The catalogue photograph when there is one and it loads; otherwise the drawn bottle, so an empty or broken frame is never shown. */
+function PlaceBottle({ pic, tone, name }: { pic?: ProductImage; tone: "sage" | "bronze"; name: string }) {
+  const [failed, setFailed] = useState(false);
+  if (pic && !failed) return <div className="mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-ivory/10"><Photo image={pic} onFail={() => setFailed(true)} /></div>;
+  return <Flacon tone={tone} label={name} className="mx-auto" />;
 }

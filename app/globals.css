@@ -528,3 +528,13 @@ header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
 .hero-scroll-line::after { content: ""; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: rgb(var(--c-bronze)); animation: scroll-drop 2.6s ease-in-out infinite; }
 @keyframes scroll-drop { 0% { top: -45%; } 70%, 100% { top: 100%; } }
 @media (prefers-reduced-motion: reduce) { .hero-scroll-line::after { animation: none; } }
+
+/* Place sections: the photograph drifts slowly and the bottle floats. Both are off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .place-drift { animation: place-drift 32s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+  .flacon svg { animation: flacon-float 7s ease-in-out infinite; }
+  .flacon .liquid { animation: liquid-sway 5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+}
+@keyframes place-drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }
+@keyframes flacon-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes liquid-sway { from { transform: skewY(-0.6deg); } to { transform: skewY(0.6deg); } }

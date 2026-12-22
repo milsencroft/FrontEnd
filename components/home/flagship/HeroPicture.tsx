@@ -8,13 +8,13 @@ const list = (base: string, file: string, tag: string, set: HeroSet, ext: string
  * The full-bleed photograph. Separate portrait and landscape files, AVIF then WebP, explicit dimensions, loaded eagerly at high priority.
  * If a file fails to load the picture removes itself, so a broken image icon is never shown.
  */
-export function HeroPicture({ hero, file = "hero", lazy = false }: { hero: HeroImage; file?: string; lazy?: boolean }) {
+export function HeroPicture({ hero, file = "hero", lazy = false, className = "" }: { hero: HeroImage; file?: string; lazy?: boolean; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
   const { base, desktop: d, mobile: m } = hero;
   const MOBILE = "(max-width: 767px)";
   return (
-    <picture aria-hidden className="absolute inset-0 -z-[3] block">
+    <picture aria-hidden className={`absolute inset-0 -z-[3] block ${className}`}>
       <source media={MOBILE} type="image/avif" srcSet={list(base, file, "m", m, "avif")} sizes="100vw" />
       <source media={MOBILE} type="image/webp" srcSet={list(base, file, "m", m, "webp")} sizes="100vw" />
       <source type="image/avif" srcSet={list(base, file, "d", d, "avif")} sizes="100vw" />

@@ -54,3 +54,6 @@ Rejected after viewing: Midhun P (too bright and saturated), Abin PP, Abhinav, M
 | Location | Japan (author-tagged); the shrine is not named. It is a shrine forest, not a Kyoto tea garden, so the page never claims it is one |
 | Edits | Tonal grade toward indigo shadows, reduced saturation; mobile is a 2:3 crop of the same master |
 | Outputs | public/places/japan-{d,m}-{w}, AVIF and WebP, loaded lazily below the hero |
+
+## Bottle designs (Phase B)
+Owner supplied two supplier catalogue renders (Glass Planet Pvt. Ltd., with the supplier's banner) as shape references only: a straight-sided jar with a flanged glass stopper for Keralam (Pulari) and a flat rounded flask with a cork for Japan (Reimei). The supplier images are NOT used on the site. The site draws its own vector bottles in components/Flacon.tsx from those silhouettes. These are design renders, not product photographs; real photographs of the filled bottles replace them when available (catalogue photos already take priority automatically).
