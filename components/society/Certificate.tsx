@@ -3,7 +3,7 @@ import { useRef } from "react";
 
 /**
  * A specimen of the Society membership certificate. It is labelled Specimen and carries no real
- * member, launch or number; the format text matches the rule stated on the Society page.
+ * member, launch or number. The numbering format is stated in the text below it on the Society page.
  * Pointer tilt is skipped for reduced motion and touch screens.
  */
 export function Certificate() {
@@ -29,9 +29,9 @@ export function Certificate() {
             <h3 className="mt-6 font-serif text-3xl sm:text-4xl">Certificate of Membership</h3>
             <p className="mt-2 font-serif text-lg italic text-charcoal/70">The Society</p>
             <dl className="mx-auto mt-9 grid max-w-sm gap-5 text-left text-sm">
-              <div className="grid grid-cols-[7.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Member</dt><dd className="font-serif text-lg text-charcoal/50">Name of member</dd></div>
-              <div className="grid grid-cols-[7.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Number</dt><dd className="break-words font-serif text-lg">MS-[launch code]-T[tier]-[number]</dd></div>
-              <div className="grid grid-cols-[7.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Circle</dt><dd className="font-serif text-lg text-charcoal/50">Tier of membership</dd></div>
+              <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Member</dt><dd className="font-serif text-lg text-charcoal/50">Name of member</dd></div>
+              <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Membership number</dt><dd className="font-serif text-lg text-charcoal/50">Assigned upon confirmation</dd></div>
+              <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Circle</dt><dd className="font-serif text-lg text-charcoal/50">Tier of membership</dd></div>
             </dl>
             <div className="mt-10 flex items-center justify-between">
               <span className="text-xs tracking-[.2em] text-charcoal/50">SPECIMEN</span>
