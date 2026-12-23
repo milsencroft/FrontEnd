@@ -516,3 +516,43 @@ header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
 .orbit-name { margin: 0; text-align: center; font-family: var(--font-serif); font-size: 12px; line-height: 1.15; color: rgb(var(--c-charcoal)); }
 @media (prefers-reduced-motion: reduce) { .orbit-spin { animation: none; } }
 @media print { .hud { display: none !important; } }
+
+/* Home hero. The scrim keeps type readable over any picture; the scene is a stand-in used only while the home.hero slot is empty. */
+.hero-scrim { background: linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 24%), linear-gradient(to top, rgb(0 0 0 / .62), transparent 46%), linear-gradient(to right, rgb(0 0 0 / .38), transparent 62%); }
+.wrap-wide { margin-inline: auto; width: 100%; max-width: 1680px; padding-inline: 1.25rem; }
+@media (min-width: 640px) { .wrap-wide { padding-inline: 2.5rem; } }
+@media (min-width: 1024px) { .wrap-wide { padding-inline: 4rem; } }
+.hero-focal { object-position: var(--fm, 50% 50%); }
+@media (min-width: 768px) { .hero-focal { object-position: var(--fx, 50% 50%); } }
+.hero-scroll-line { position: relative; display: block; width: 1px; height: 44px; overflow: hidden; background: rgb(var(--c-ivory) / .3); }
+.hero-scroll-line::after { content: ""; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: rgb(var(--c-bronze)); animation: scroll-drop 2.6s ease-in-out infinite; }
+@keyframes scroll-drop { 0% { top: -45%; } 70%, 100% { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll-line::after { animation: none; } }
+
+/* Place sections: the background photograph drifts slowly. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .place-drift { animation: place-drift 32s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+}
+@keyframes place-drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }
+
+/* Phase C: paper surfaces (Society certificate, tier cards). `.dark-surface` flips the tokens so `bg-ivory` is parchment in both themes. */
+.paper { --c-brass: 118 90 40; --c-bronze: 146 113 60; box-shadow: 0 1px 0 rgb(var(--c-white) / .5) inset, 0 30px 60px -34px rgb(0 0 0 / .55); }
+.cert-stage { perspective: 1100px; }
+.cert { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease; transform-style: preserve-3d; }
+.cert-sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 30%), rgb(var(--c-white) / .35), transparent 60%); transition: opacity .3s; }
+.cert:hover .cert-sheen { opacity: 1; }
+.tier-card { transition: transform .35s ease, box-shadow .35s ease; }
+@media (hover: hover) { .tier-card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgb(var(--c-white) / .5) inset, 0 40px 60px -32px rgb(0 0 0 / .6); } }
+@media (prefers-reduced-motion: reduce) { .cert, .tier-card, .cert-sheen { transition: none; transform: none !important; } .cert-sheen { display: none; } }
+
+/* Phase D: homepage. Photographs fade into the page colour; product plates rise into view; hero photographs drift slowly. */
+:root { --page-bg: rgb(var(--c-ivory)); }
+.seam-t::before, .seam-b::after { content: ""; position: absolute; inset-inline: 0; z-index: -1; height: clamp(90px, 16vh, 200px); pointer-events: none; }
+.seam-t::before { top: 0; background: linear-gradient(to bottom, var(--page-bg), transparent); }
+.seam-b::after { bottom: 0; background: linear-gradient(to top, var(--page-bg), transparent); }
+.plate { position: relative; }
+.plate::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); border: 1px solid rgb(var(--c-bronze) / .55); pointer-events: none; }
+.plate-l::before { transform: translate(-14px, 14px); }
+@media (max-width: 639px) { .plate::before { transform: translate(8px, 8px); } .plate-l::before { transform: translate(-8px, 8px); } }
+@keyframes plate-rise { from { transform: translateY(56px); opacity: .0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .plate { animation: plate-rise linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; } } }
