@@ -12,7 +12,8 @@ const FALLBACK: [string, string][] = [
 ];
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-export function TierList() {
+export function TierList({ level = "h2" }: { level?: "h2" | "h3" }) {
+  const Heading = level;
   const [tiers, setTiers] = useState<[string, string][]>(FALLBACK);
   useEffect(() => {
     db.rpc("public_society_tiers").then(({ data }) => {
@@ -27,7 +28,7 @@ export function TierList() {
           <span aria-hidden className="font-serif text-5xl leading-none text-brass">{ROMAN[i] ?? i + 1}</span>
           <span className="sr-only">Tier {i + 1}</span>
           <span aria-hidden className="mt-5 block h-px w-10 bg-bronze" />
-          <h2 className="mt-5 text-2xl sm:text-3xl">{name}</h2>
+          <Heading className="mt-5 text-2xl sm:text-3xl">{name}</Heading>
           <p className="mt-3 text-charcoal/80">{benefit}</p>
         </li>
       ))}
