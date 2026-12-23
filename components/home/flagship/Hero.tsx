@@ -27,7 +27,7 @@ export function Hero() {
         <div className="hero-in hero-in-3 flex items-end justify-between border-t border-bronze/45 pt-4">
           {/* Plain spans, not a list: list items are revealed on scroll site-wide and would hide here at the screen edge. */}
           <p className="flex flex-wrap gap-x-7 gap-y-1 font-serif text-base text-ivory/90 sm:text-lg"><span>Pulari, Keralam</span><span>Reimei, Japan</span></p>
-          <a href="#begins" aria-label="Scroll to the house" className="hero-scroll inline-flex min-h-[44px] items-center gap-3 text-[0.65rem] font-medium uppercase tracking-[0.3em] text-ivory/80 hover:text-ivory">
+          <a href="#begins" aria-label="Scroll to the house" className="hero-scroll inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-3 text-[0.65rem] font-medium uppercase tracking-[0.3em] text-ivory/80 hover:text-ivory">
             <span className="hidden sm:inline">Scroll</span><i aria-hidden className="hero-scroll-line" />
           </a>
         </div>

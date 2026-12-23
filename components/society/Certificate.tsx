@@ -29,9 +29,9 @@ export function Certificate() {
             <h3 className="mt-6 font-serif text-3xl sm:text-4xl">Certificate of Membership</h3>
             <p className="mt-2 font-serif text-lg italic text-charcoal/70">The Society</p>
             <dl className="mx-auto mt-9 grid max-w-sm gap-5 text-left text-sm">
-              <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Member</dt><dd className="font-serif text-lg text-charcoal/50">Name of member</dd></div>
-              <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Membership number</dt><dd className="font-serif text-lg text-charcoal/50">Assigned upon confirmation</dd></div>
-              <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Circle</dt><dd className="font-serif text-lg text-charcoal/50">Tier of membership</dd></div>
+              <div className="grid grid-cols-1 items-baseline gap-1 min-[360px]:grid-cols-[8.5rem_minmax(0,1fr)] min-[360px]:gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Member</dt><dd className="font-serif text-lg text-charcoal/50">Name of member</dd></div>
+              <div className="grid grid-cols-1 items-baseline gap-1 min-[360px]:grid-cols-[8.5rem_minmax(0,1fr)] min-[360px]:gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Membership number</dt><dd className="font-serif text-lg text-charcoal/50">Assigned upon confirmation</dd></div>
+              <div className="grid grid-cols-1 items-baseline gap-1 min-[360px]:grid-cols-[8.5rem_minmax(0,1fr)] min-[360px]:gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Circle</dt><dd className="font-serif text-lg text-charcoal/50">Tier of membership</dd></div>
             </dl>
             <div className="mt-10 flex items-center justify-between">
               <span className="text-xs tracking-[.2em] text-charcoal/50">SPECIMEN</span>

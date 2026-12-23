@@ -12,7 +12,7 @@ export default function Society() {
     <>
     <PageHero title="The Society" slot="society.banner" tone="noir" tall />
     <section className="band band-soft"><div className="wrap py-16 sm:py-24">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <p className="text-lg text-charcoal/80 sm:text-xl">Each regional launch opens a limited number of places. A confirmed pre-order in a launch qualifies a new customer for one membership. Interest registration is not membership.</p>
         <Certificate />
       </div>
