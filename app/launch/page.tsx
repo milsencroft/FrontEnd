@@ -12,7 +12,9 @@ import { Flacon } from "@/components/Flacon";
 import { skuTheme, themeOf } from "@/lib/skuTheme";
 import { Photo } from "@/components/ProductImage";
 import { imagesOf } from "@/lib/media";
-import { PageHero } from "@/components/PageHero";
+import { HeroPicture } from "@/components/home/flagship/HeroPicture";
+import { HERO } from "@/lib/hero";
+import { PlaceClocks } from "@/components/journey/PlaceClocks";
 import { Batch } from "@/components/launch/Batch";
 
 interface State { code: string; name: string; status: string; capacity: number; allocated: number; held: number; remaining: number }
@@ -65,8 +67,15 @@ export default function LaunchPage() {
 
   return (
     <>
-    <PageHero title={st.name} lede="Pre-order launch" slot="launch.hero" tone="japan" tall />
-    <section className="wrap py-16 cq">
+    <header className="dark-surface relative isolate -mt-[66px] flex min-h-[64svh] items-end overflow-hidden text-ivory sm:-mt-[74px] sm:min-h-[72svh]">
+      {HERO && <HeroPicture hero={HERO} className="place-drift" />}
+      <div aria-hidden className="hero-scrim absolute inset-0 -z-[1]" /><div aria-hidden className="grain" />
+      <div className="wrap relative flex w-full flex-wrap items-end justify-between gap-6 pb-24 pt-32 sm:pb-28">
+        <div><p className="hero-in font-serif text-xl text-ivory/85">Pre-order launch</p><h1 className="hero-in hero-in-2 mt-2 text-5xl sm:text-8xl">{st.name}</h1></div>
+        <PlaceClocks className="hero-in hero-in-3" />
+      </div>
+    </header>
+    <section className="wrap cq -mt-14 pb-20 sm:-mt-16"><div className="dark-surface paper ticket relative bg-ivory p-5 text-charcoal sm:p-10">
       <Batch capacity={st.capacity} allocated={st.allocated} held={st.held} />
       {st.held > 0 && <p className="mt-3 text-sm text-charcoal/70">{st.held} {st.held > 1 ? "places are" : "place is"} held by customers who are paying now. They may open up again.</p>}
       {(full || st.status === "closed") && <p className="mt-8 text-2xl font-serif">Fully Allocated</p>}
@@ -77,7 +86,7 @@ export default function LaunchPage() {
       {open && !full && !pick && (
         <div className="cq-grid mt-10 grid grid-cols-1 gap-6">
           {items.map((i) => (
-            <article key={i.sku} className={`overflow-hidden border border-stone/70 bg-white ${skuTheme(i.sku.replace(/-\d+ML$/i, ""))}`}>
+            <article key={i.sku} className={`overflow-hidden border border-charcoal/15 bg-white ${skuTheme(i.sku.replace(/-\d+ML$/i, ""))}`}>
               <div aria-hidden className="h-2" style={{ background: "rgb(var(--s-wash))" }} />
               <div className="p-6">
               {imagesOf(i.images)[0]
@@ -98,7 +107,7 @@ export default function LaunchPage() {
         </div>
       )}
       {pick && holdUntil && <div className="mt-10"><CheckoutPanel theme={themeOf({ sku: pick })} backLabel="Back" start={(a) => checkoutLaunch(code, pick, a)} onCancel={() => { setPick(null); setHoldUntil(null); }} /></div>}
-    </section>
+    </div></section>
     <section className="dark-surface relative isolate flex min-h-[60vh] items-center overflow-hidden text-ivory">
       <div aria-hidden className="absolute inset-0 -z-[1] tone-kerala" /><div aria-hidden className="grain" />
       <div className="wrap relative py-24 text-center">

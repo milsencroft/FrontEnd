@@ -1,7 +1,7 @@
 "use client";
 import { ShopLink } from "@/components/ShopLink";
 import { Stepper } from "@/components/ui/Stepper";
-import { PageHero } from "@/components/PageHero";
+import { PassHead } from "@/components/journey/PassHead";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
@@ -21,16 +21,16 @@ export default function Cart() {
   const lines = cart.lines;
   // Success is shown here, not inside the payment panel: paying empties the cart, which removes the panel.
   if (done) return <PaymentResult kind="success" theme={done.theme} orderNo={done.no} />;
-  if (loading) return <><PageHero title="Cart" tone="noir" /><section className="wrap py-16"><p>Loading your cart…</p></section></>;
-  if (lines.length === 0) return <><PageHero title="Cart" tone="noir" /><section className="wrap py-16"><p className="text-lg">Your cart is empty.</p><ShopLink className="btn mt-8" fallback={<Link className="btn mt-8" href="/">Back home</Link>}>Shop</ShopLink></section></>;
+  if (loading) return <><PassHead title="Cart" /><section className="wrap py-16"><p>Loading your cart…</p></section></>;
+  if (lines.length === 0) return <><PassHead title="Cart" /><section className="wrap py-16"><p className="text-lg">Your cart is empty.</p><ShopLink className="btn mt-8" fallback={<Link className="btn mt-8" href="/">Back home</Link>}>Shop</ShopLink></section></>;
   const unavailable = lines.some((l) => !l.ok);
   const ref = (l: (typeof lines)[number]) => (l.sku ? { sku: l.sku } : { bundle: l.bundle! });
 
   return (
     <>
-    <PageHero title="Cart" tone="noir" />
-    <section className="wrap py-16">
-      <ul className="mt-10 divide-y divide-stone/60 border-y border-stone/60">
+    <PassHead title="Cart" />
+    <section className="wrap -mt-8 pb-20 sm:-mt-10"><div className="dark-surface paper ticket relative bg-ivory p-5 text-charcoal sm:p-10">
+      <ul className="divide-y divide-stone/60 border-y border-stone/60">
         {lines.map((l) => { const key = `${l.sku ?? ""}${l.bundle ?? ""}`; return (
           <li key={key} className={`sku-row flex flex-wrap items-center justify-between gap-4 py-5 ${themeOf({ sku: l.sku })}`}>
             <div><p className="font-serif text-2xl">{l.sku ? <Link className="hover:underline underline-offset-4" href={`/shop/${productCodeOf(l.sku)}`}>{l.name ?? "Item"}</Link> : (l.name ?? "Item no longer available")}</p>{l.unit_paise != null && <p className="text-sm text-charcoal/70">{rupees(l.unit_paise)} each{l.ok ? "" : " · out of stock"}</p>}</div>
@@ -57,7 +57,7 @@ export default function Cart() {
       )}
       {unavailable && <p role="alert" className="mt-4 text-danger">Remove unavailable items to continue.</p>}
       {paying && <div className="mt-10"><CheckoutPanel theme={themeOf({ sku: lines[0]?.sku })} backLabel="Back to cart" start={(a) => checkoutRetail(a, coupon.trim() || undefined)} onCancel={() => setPaying(false)} onPaid={(no) => { setDone({ no, theme: themeOf({ sku: lines[0]?.sku }) }); void clear(); }} /></div>}
-    </section>
+    </div></section>
     </>
   );
 }
