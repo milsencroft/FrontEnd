@@ -1,11 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 export type Tone = "sage" | "bronze" | "stone";
 
-const W = [600, 900, 1200];
+const W = [600, 900, 1122];
 const set = (n: string, ext: string) => W.map((w) => `/products/${n}-${w}.${ext} ${w}w`).join(", ");
 
 /**
- * Product image shown where the catalogue has no photograph yet: a photographic render of the bottle (see docs/PHOTO-CREDITS.md).
+ * Product image shown where the catalogue has no photograph yet: the owner-supplied bottle image (see docs/PHOTO-CREDITS.md).
  * A real photograph uploaded to the catalogue always takes priority over this at every call site.
  */
 export function Flacon({ tone, label, className = "" }: { tone: Tone; label: string; interactive?: boolean; className?: string }) {
@@ -15,7 +15,7 @@ export function Flacon({ tone, label, className = "" }: { tone: Tone; label: str
       <picture>
         <source type="image/avif" srcSet={set(n, "avif")} sizes="(min-width: 1024px) 420px, 90vw" />
         <source type="image/webp" srcSet={set(n, "webp")} sizes="(min-width: 1024px) 420px, 90vw" />
-        <img src={`/products/${n}-900.webp`} alt={`${label}, 50 ml bottle`} width={1200} height={1500} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <img src={`/products/${n}-900.webp`} alt={`${label}, 50 ml bottle`} width={1122} height={1402} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       </picture>
     </div>
   );
