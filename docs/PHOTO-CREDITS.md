@@ -57,5 +57,5 @@ Rejected after viewing: Midhun P (too bright and saturated), Abin PP, Abhinav, M
 
 ## Product bottle images (Phase B)
 `public/products/{pulari,reimei}-{600,900,1122}.{avif,webp}` are the two bottle images supplied by the owner on 2026-12-23. The owner described them as AI-generated; they are not camera photographs. Pulari is the Keralam jar with a wood cap; Reimei is the Japan flask with a wood cap. They are used only where the catalogue has no photograph; any photograph uploaded in the admin media library replaces them automatically. Replace them with real photography of the filled bottles when available.
-Check before release: the Reimei label text should read "REIMEI" (the supplied image may spell it differently), and these images show a wood cap, whereas the supplier shape references showed a glass stopper (jar) and a cork (flask).
+The supplied Reimei image misspelt the label as "REJMEI"; the label was retouched to read "REIMEI". Check before release: these images show a wood cap, whereas the supplier shape references showed a glass stopper (jar) and a cork (flask).
 Earlier 3D renders (Blender) and drawn bottles were removed. Stock perfume photographs were rejected because they show other brands' bottles.
