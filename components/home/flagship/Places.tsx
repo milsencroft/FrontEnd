@@ -33,10 +33,10 @@ export function Places() {
         const layers = row ? notePyramid(notesList(row.notes)) : null;
         const price = open && launch ? `${rupees(launch.launch_price_paise)} launch price` : row ? rupees(row.price_paise) : null;
         return (
-          <article key={p.name} className={`dark-surface ${p.cls} ${p.bg} relative isolate overflow-hidden text-ivory`}>
+          <article key={p.name} className={`dark-surface ${p.cls} ${p.bg} seam-t seam-b relative isolate overflow-hidden text-ivory lg:flex lg:min-h-[86svh] lg:items-center`}>
             <HeroPicture hero={i ? JAPAN : HERO!} file={i ? "japan" : "hero"} lazy className="place-drift" />
             <div aria-hidden className="absolute inset-0 -z-[1] bg-black/70" />
-            <div className={`wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:items-center ${i % 2 ? "" : ""}`}>
+            <div className="wrap grid w-full gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-2 lg:col-start-8" : ""}`}>
                 <p className="font-serif text-xl text-ivory/75">{p.region}</p>
                 <h3 className="mt-2 text-5xl sm:text-6xl">{row?.product_name ?? launch?.product_name ?? `${p.name} Fresh`}</h3>
@@ -46,7 +46,7 @@ export function Places() {
                 <Link href={row ? `/shop/${row.product_code}` : open ? "/launch" : "/shop"} className="mt-8 inline-flex min-h-[48px] items-center border-b border-ivory/70 pb-1 text-xs font-medium uppercase tracking-[0.22em] hover:border-ivory">Discover {p.name}</Link>
               </div>
               <div className={`order-first lg:order-none lg:col-span-6 ${i % 2 ? "lg:order-1" : "lg:col-start-7"}`}>
-                <PlaceBottle pic={pic} tone={p.tone} name={p.name} />
+                <div className={`plate ${i % 2 ? "plate-l" : ""} mx-auto max-w-md`}><PlaceBottle pic={pic} tone={p.tone} name={p.name} /></div>
               </div>
             </div>
           </article>

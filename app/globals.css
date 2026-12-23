@@ -544,3 +544,15 @@ header.spatial-bar > div { padding-inline: clamp(.75rem, 3vw, 1.75rem); }
 .tier-card { transition: transform .35s ease, box-shadow .35s ease; }
 @media (hover: hover) { .tier-card:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgb(var(--c-white) / .5) inset, 0 40px 60px -32px rgb(0 0 0 / .6); } }
 @media (prefers-reduced-motion: reduce) { .cert, .tier-card, .cert-sheen { transition: none; transform: none !important; } .cert-sheen { display: none; } }
+
+/* Phase D: homepage. Photographs fade into the page colour; product plates rise into view; hero photographs drift slowly. */
+:root { --page-bg: rgb(var(--c-ivory)); }
+.seam-t::before, .seam-b::after { content: ""; position: absolute; inset-inline: 0; z-index: -1; height: clamp(90px, 16vh, 200px); pointer-events: none; }
+.seam-t::before { top: 0; background: linear-gradient(to bottom, var(--page-bg), transparent); }
+.seam-b::after { bottom: 0; background: linear-gradient(to top, var(--page-bg), transparent); }
+.plate { position: relative; }
+.plate::before { content: ""; position: absolute; inset: 0; transform: translate(14px, 14px); border: 1px solid rgb(var(--c-bronze) / .55); pointer-events: none; }
+.plate-l::before { transform: translate(-14px, 14px); }
+@media (max-width: 639px) { .plate::before { transform: translate(8px, 8px); } .plate-l::before { transform: translate(-8px, 8px); } }
+@keyframes plate-rise { from { transform: translateY(56px); opacity: .0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .plate { animation: plate-rise linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; } } }

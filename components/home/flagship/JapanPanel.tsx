@@ -4,8 +4,8 @@ import { JAPAN } from "@/lib/hero";
 /** The second place, in its own colour. A photograph of Japan sits directly under the Keralam hero. */
 export function JapanPanel() {
   return (
-    <section aria-label="Reimei, Japan" className="dark-surface region-japan relative isolate flex min-h-[78svh] items-end overflow-hidden bg-japan text-ivory sm:min-h-[88svh]">
-      <HeroPicture hero={JAPAN} file="japan" lazy />
+    <section aria-label="Reimei, Japan" className="dark-surface region-japan seam-b relative isolate flex min-h-[78svh] items-end overflow-hidden bg-japan text-ivory sm:min-h-[88svh]">
+      <HeroPicture hero={JAPAN} file="japan" lazy className="place-drift" />
       <div aria-hidden className="grain" />
       <div aria-hidden className="hero-scrim absolute inset-0 -z-[1]" />
       <div className="wrap-wide relative pb-14 pt-32 sm:pb-20">

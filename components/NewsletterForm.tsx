@@ -18,10 +18,10 @@ export function NewsletterForm({ onDark = false }: { onDark?: boolean }) {
   }
   if (done) return <p role="status" className={`text-sm ${onDark ? "text-ivory" : ""}`}>Thank you. You are on the list.</p>;
   return (
-    <form onSubmit={submit} className="grid max-w-md gap-2" aria-label="Newsletter">
+    <form onSubmit={submit} className="grid max-w-md grid-cols-[minmax(0,1fr)] gap-2" aria-label="Newsletter">
       <label htmlFor="nl-email" className="text-sm">News from the house, now and then</label>
       <div className="flex gap-2">
-        <input id="nl-email" type="email" required autoComplete="email" className={onDark ? "min-h-[48px] flex-1 border border-ivory/50 bg-transparent px-4 text-ivory placeholder:text-ivory/50 focus:border-ivory" : "field flex-1"} value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input id="nl-email" type="email" required autoComplete="email" className={onDark ? "min-h-[48px] min-w-0 flex-1 border border-ivory/50 bg-transparent px-4 text-ivory placeholder:text-ivory/50 focus:border-ivory" : "field min-w-0 flex-1"} value={email} onChange={(e) => setEmail(e.target.value)} />
         <button className={onDark ? "btn-light" : "btn"} disabled={busy}>Subscribe</button>
       </div>
       <p className={`text-xs ${onDark ? "text-ivory/70" : "text-charcoal/70"}`}>By subscribing you agree to receive occasional news from Milsen &amp; Croft. You can unsubscribe at any time.</p>

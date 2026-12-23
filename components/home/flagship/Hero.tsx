@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section aria-label="Milsen & Croft"
       className="dark-surface relative isolate -mt-[66px] flex min-h-[100svh] flex-col justify-center overflow-hidden text-ivory sm:-mt-[74px]">
-      {HERO && <HeroPicture hero={HERO} />}
+      {HERO && <HeroPicture hero={HERO} className="place-drift" />}
       <div aria-hidden className="grain" />
       <div aria-hidden className="hero-scrim absolute inset-0 -z-[1]" />
 
