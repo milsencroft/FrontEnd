@@ -26,7 +26,7 @@ export function Certificate() {
           <div className="border border-bronze/40 px-6 py-10 text-center sm:px-12 sm:py-14">
             <p className="font-serif text-sm tracking-[.32em] text-brass">MILSEN &amp; CROFT</p>
             <span aria-hidden className="mx-auto mt-4 block h-px w-12 bg-bronze" />
-            <h3 className="mt-6 font-serif text-3xl sm:text-4xl">Certificate of Membership</h3>
+            <p className="mt-6 font-serif text-3xl sm:text-4xl">Certificate of Membership</p>
             <p className="mt-2 font-serif text-lg italic text-charcoal/70">The Society</p>
             <dl className="mx-auto mt-9 grid max-w-sm gap-5 text-left text-sm">
               <div className="grid grid-cols-1 items-baseline gap-1 min-[360px]:grid-cols-[8.5rem_minmax(0,1fr)] min-[360px]:gap-3 border-b border-stone/70 pb-2"><dt className="text-charcoal/60">Member</dt><dd className="font-serif text-lg text-charcoal/50">Name of member</dd></div>
