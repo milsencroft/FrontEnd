@@ -4,9 +4,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_NAME, TAGLINE } from "@/lib/site";
-import { Hero } from "@/components/home/flagship/Hero";
-import { JapanPanel } from "@/components/home/flagship/JapanPanel";
-import { Places } from "@/components/home/flagship/Places";
+import { JourneyHero } from "@/components/journey/JourneyHero";
+import { Journey } from "@/components/journey/Journey";
 import { Limited } from "@/components/home/flagship/Limited";
 import { Circles } from "@/components/home/flagship/Circles";
 import { Stories } from "@/components/home/flagship/Stories";
@@ -22,8 +21,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={[organizationLd(), websiteLd()]} />
-      <Hero />
-      <JapanPanel />
+      <JourneyHero />
       <section id="begins" aria-labelledby="begins-h" className="wrap scroll-mt-20 py-20 sm:py-28">
         <span aria-hidden className="mb-8 block h-px w-16 bg-bronze" />
         <div className="grid gap-10 lg:grid-cols-12">
@@ -34,7 +32,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <Places />
+      <Journey />
       <section aria-labelledby="begins-place" className="wrap py-20 sm:py-32">
         <span aria-hidden className="mb-8 block h-px w-16 bg-bronze" />
         <h2 id="begins-place" className="max-w-4xl font-serif text-4xl leading-[1.08] sm:text-6xl">It begins with a place.</h2>

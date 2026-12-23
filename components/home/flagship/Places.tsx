@@ -57,7 +57,7 @@ export function Places() {
 }
 
 /** The real catalogue photograph when there is one and it loads; otherwise the photographic bottle render. */
-function PlaceBottle({ pic, tone, name }: { pic?: ProductImage; tone: "sage" | "bronze"; name: string }) {
+export function PlaceBottle({ pic, tone, name }: { pic?: ProductImage; tone: "sage" | "bronze"; name: string }) {
   const [failed, setFailed] = useState(false);
   if (pic && !failed) return <div className="mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-ivory/10"><Photo image={pic} onFail={() => setFailed(true)} /></div>;
   return <Flacon tone={tone} label={name} className="max-w-md ring-1 ring-ivory/15" />;
