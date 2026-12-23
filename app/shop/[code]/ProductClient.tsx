@@ -43,7 +43,7 @@ export function ProductClient({ code, initialRows }: { code: string; initialRows
 
   return (
     <section className="wrap py-16">
-      <nav aria-label="Breadcrumb" className="text-sm"><ol className="flex flex-wrap items-center gap-2"><li><Link href="/" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Home</Link></li><li aria-hidden>/</li><li><Link href="/shop" className="inline-flex min-h-[44px] items-center underline underline-offset-4">Shop</Link></li><li aria-hidden>/</li><li aria-current="page">{v.product_name}</li></ol></nav>
+      <nav aria-label="Breadcrumb" className="text-sm"><ol className="flex flex-wrap items-center gap-2"><li><Link href="/" className="underline underline-offset-4">Home</Link></li><li aria-hidden>/</li><li><Link href="/shop" className="underline underline-offset-4">Shop</Link></li><li aria-hidden>/</li><li aria-current="page">{v.product_name}</li></ol></nav>
       <div className={`sku-hero mt-8 grid gap-12 md:grid-cols-2 ${skuTheme(v.product_code)}`}>
         <div className="md:sticky md:top-24 md:self-start"><Gallery images={imagesOf(v.images)} fallback={<Flacon tone={v.region_name === "Japan" ? "bronze" : "sage"} label={v.product_name.split(" ")[0]} />} />{notePyramid(notes) && <NoteOrbit layers={notePyramid(notes)!} />}</div>
         <div>

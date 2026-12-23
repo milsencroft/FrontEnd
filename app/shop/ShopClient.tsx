@@ -52,7 +52,7 @@ export function ShopClient({ initialRows, initialBundles }: { initialRows?: Shop
           <article key={p.product_code} data-tilt data-cursor="View" onClick={(e) => { if (!(e.target as HTMLElement).closest("a,button,input,select,label")) openProduct(p.product_code); }} className={`surface sku-card relative cursor-pointer p-6 ${skuTheme(p.product_code)}`}>
             <Link href={`/shop/${p.product_code}`} aria-label={p.product_name}>{imagesOf(p.images)[0] ? <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-stone/20"><Photo image={imagesOf(p.images)[0]} /></div> : <Flacon tone={tone(p.region_name)} label={p.product_name.split(" ")[0]} interactive={false} />}</Link>
             <p className="sku-label mt-4 text-sm">{p.region_name}</p>
-            <h2 className="mt-1 text-3xl"><Link className="inline-flex min-h-[44px] items-center" href={`/shop/${p.product_code}`}>{p.product_name}</Link></h2>
+            <h2 className="mt-1 text-3xl"><Link href={`/shop/${p.product_code}`}>{p.product_name}</Link></h2>
             <p className="text-sm text-charcoal/70">{p.family}</p>
             {p.story && <p className="mt-2 font-serif italic text-charcoal/85">{p.story}</p>}
             <p className="mt-3">From {offers[p.sku]?.sale_price_paise != null ? <>{rupees(offers[p.sku].sale_price_paise!)} <span className="text-sm text-charcoal/70 line-through">{rupees(p.price_paise)}</span></> : rupees(p.price_paise)}</p>
