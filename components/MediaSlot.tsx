@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 import { db } from "@/lib/api";
 import { mediaUrl } from "@/lib/media";
 
-export interface Slot { kind: "image" | "video" | "embed"; path: string | null; poster: string | null; embed: string | null; alt: string }
+interface Slot { kind: "image" | "video" | "embed"; path: string | null; poster: string | null; embed: string | null; alt: string }
 type Slots = Record<string, Slot>;
 let cache: Promise<Slots> | null = null;
-export const loadSlots = () => (cache ??= Promise.resolve(db.rpc("public_media_slots")).then(({ data }) => (data as Slots) ?? {}).catch((): Slots => ({})));
+const loadSlots = () => (cache ??= Promise.resolve(db.rpc("public_media_slots")).then(({ data }) => (data as Slots) ?? {}).catch((): Slots => ({})));
 
 function useSlot(slot: string) {
   const [s, setS] = useState<Slot | null>(null);
